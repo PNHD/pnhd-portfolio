@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/security_patch_review",
+  "mode": "read-only; inherited parent settings; no children; no file edits/installs/builds/tests",
+  "base": "1116ff6af14b2a18603c25b19cc1717aeca46d58",
+  "patch": "5dfe921ecd83bacd4771316f0f7a04b0e10e0c03",
+  "result": "No actionable findings",
+  "checks": [
+    "Only package.json and package-lock.json changed",
+    "All seven baseline High/Critical groups clear recorded advisory ranges",
+    "No package paths added or removed",
+    "Next/config/SWC versions aligned",
+    "Relevant engines support Node 22/24",
+    "@emnapi/runtime bump required by sharp-wasm32"
+  ],
+  "limits": [
+    "Static export reachability is conditional on serving exported files",
+    "DOMPurify remains browser-capable via PostHog",
+    "Remaining Moderate minimatch findings must be documented",
+    "Lead independently verifies required commands"
+  ]
+}

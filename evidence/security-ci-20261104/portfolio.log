@@ -1,0 +1,21 @@
+
+> pnhd-portfolio@0.1.0 audit:portfolio
+> node scripts/audit-portfolio.mjs
+
+Portfolio audit PASS
+- 89/89 Dribbble shots mapped
+- 89 unique shot URLs
+- 89 unique Dribbble thumbnails
+- 6 independent projects have unique local thumbnails
+- 6 sales-facing project case-study routes present and media-backed
+- Nexus project references, local media, sitemap and llms.txt are present
+- Soft Systems homepage/work links and sitemap/llms.txt entries are present
+- 16 local Thiên Kim gallery/video assets verified
+- exactly four Thiên Kim project videos are wired into the case study
+- sitemap and llms.txt include every sales-facing case-study route
+- public agent metadata is aligned with current Product & Visual positioning
+- recruiter positioning, LinkedIn discovery and case-scan facts are present
+- user-facing marketing positioning absent from src
+- Thiên Kim TikTok output link present
+- stale placeholder case-study tokens absent from checked surfaces
+- independent-project count is data-derived with no stale hard-coded count

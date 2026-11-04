@@ -1,0 +1,49 @@
+
+> pnhd-portfolio@0.1.0 test:analytics
+> node scripts/test-analytics.mjs
+
+
+> pnhd-portfolio@0.1.0 build
+> next build
+
+▲ Next.js 16.4.1 (Turbopack)
+✓ Running next.config.ts took 52ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1141ms
+  Running TypeScript ...
+  Finished TypeScript in 2.0s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/17) ...
+  Generating static pages using 11 workers (4/17) 
+  Generating static pages using 11 workers (8/17) 
+  Generating static pages using 11 workers (12/17) 
+✓ Generating static pages using 11 workers (17/17) in 891ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /illustration-portfolio
+├ ○ /opengraph-image
+├ ○ /projects/adforge-creative-ops
+├ ○ /projects/helix-crypto-ui-kit
+├ ○ /projects/nexus-ui-kit
+├ ○ /projects/northstar-revops
+├ ○ /projects/returnflow-ops
+├ ○ /projects/thien-kim
+├ ○ /projects/wwm-build-lab
+├ ○ /projects/wwm-homestead
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /work
+
+
+○  (Static)  prerendered as static content
+
+Analytics regression PASS
+- exactly one initial pageview
+- exactly one client-navigation pageview
+- UTM properties preserved with clean $current_url values
+- work_opened and scroll_depth interaction paths captured
+- anonymous-only, no identify(), no replay snapshots, no private query leak
