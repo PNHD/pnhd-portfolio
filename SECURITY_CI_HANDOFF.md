@@ -49,7 +49,7 @@ Local Windows, Node **24.15.0**, npm **11.12.1**. Original CI: Ubuntu, Node **22
 | `npm ls --all --json`, `git diff --check` | PASS |
 | Independent read-only review of patch commit | No actionable findings; advisory ranges, semver/engines, platform alignment and unchanged scripts/gate checked |
 
-Raw before/after JSON, per-command logs, exit codes/timings and lockfile review: `evidence/security-ci-20261104/`. Telemetry disabled for verification; analytics regression uses its existing synthetic test key and local sink. No credentials copied/read into evidence.
+Raw before/after JSON, per-command logs (trailing console whitespace normalized), exit codes/timings and lockfile review: `evidence/security-ci-20261104/`. Telemetry disabled for verification; analytics regression uses its existing synthetic test key and local sink. No credentials copied/read into evidence.
 
 ## Remaining limits and exact next action
 
