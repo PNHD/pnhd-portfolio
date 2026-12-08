@@ -17,6 +17,7 @@ const CUSTOM_EVENTS = new Set([
   "github_clicked",
   "email_clicked",
   "phone_clicked",
+  "cv_downloaded",
   "scroll_depth",
 ]);
 const FIRST_TOUCH_STORAGE_KEY = "portfolio_first_campaign_v1";
@@ -47,7 +48,8 @@ type SocialEvent =
   | "dribbble_clicked"
   | "github_clicked"
   | "email_clicked"
-  | "phone_clicked";
+  | "phone_clicked"
+  | "cv_downloaded";
 
 type CommonProperties = {
   placement: string;

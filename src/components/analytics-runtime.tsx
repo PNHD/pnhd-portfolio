@@ -37,6 +37,7 @@ function externalDestinationType(href: string) {
 function highIntentEvent(href: string) {
   if (/^mailto:/i.test(href)) return "email_clicked" as const;
   if (/^tel:/i.test(href)) return "phone_clicked" as const;
+  if (/^\/cv\/[^/]+\.pdf$/i.test(href)) return "cv_downloaded" as const;
 
   try {
     const hostname = new URL(href, window.location.origin).hostname.replace(/^www\./, "");
