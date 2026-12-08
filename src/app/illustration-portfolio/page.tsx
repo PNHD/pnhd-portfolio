@@ -5,6 +5,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Illustration Portfolio",
+  alternates: { canonical: "/illustration-portfolio" },
   description:
     "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection.",
 };
@@ -186,7 +187,7 @@ export default function IllustrationPortfolioPage() {
 
       <section className={styles.footerCta}>
         <div>
-          <p className={styles.eyebrow}>Dang Pham · Product & Visual Designer</p>
+          <p className={styles.eyebrow}>Dang Pham · Graphic & AI Creative Designer</p>
           <h2>Vector illustration for product experiences.</h2>
         </div>
         <div className={styles.footerLinks}>

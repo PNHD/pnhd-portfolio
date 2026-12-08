@@ -47,8 +47,8 @@ export default function WwmBuildLabCaseStudy() {
               <b>Build comparison</b>
             </div>
             <div className="case-fact">
-              <span className="mono">Stack</span>
-              <b>TypeScript</b>
+              <span className="mono">Build</span>
+              <b>AI-assisted (Claude, Codex)</b>
             </div>
             <div className="case-fact">
               <span className="mono">Delivery</span>
@@ -232,11 +232,11 @@ export default function WwmBuildLabCaseStudy() {
           <h2 className="dsp">Product design that survives contact with messy data.</h2>
         </div>
         <div className="case-proof-list">
-          <span>Product UI &amp; information architecture</span>
+          <span>Product UI &amp; screen structure</span>
           <span>Evidence-aware data design</span>
           <span>Uncertainty states</span>
           <span>Calculation-system thinking</span>
-          <span>TypeScript implementation</span>
+          <span>AI-assisted build, designer-directed</span>
           <span>Production provenance</span>
           <span>Cloudflare delivery</span>
         </div>

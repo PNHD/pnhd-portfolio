@@ -6,7 +6,7 @@ export const verifiedCapabilityGroups = [
       "Responsive UI",
       "User flows",
       "Wireframing & prototyping",
-      "Information architecture",
+      "Sitemaps & navigation",
       "Design-system work",
     ],
   },

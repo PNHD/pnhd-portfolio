@@ -28,7 +28,8 @@ function ThemeSwitch() {
   return (
     <button
       className="theme-sw"
-      aria-label={`Switch to ${nextTheme} theme`}
+      // ponytail: static label — resolvedTheme is unknown during SSR, a dynamic label caused a hydration mismatch
+      aria-label="Toggle light / dark theme"
       onClick={() => setTheme(nextTheme)}
     >
       <span className="knob" aria-hidden="true" />
@@ -262,7 +263,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <footer className="foot">
         <div className="foot-l">
-          <b>Dang Pham</b> — Product &amp; Visual Designer
+          <b>Dang Pham</b> — Graphic &amp; AI Creative Designer
         </div>
         <div className="foot-l">© {new Date().getFullYear()} · Ho Chi Minh City, Vietnam</div>
         <button

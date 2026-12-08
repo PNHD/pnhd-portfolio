@@ -47,8 +47,8 @@ export default function WwmHomesteadCaseStudy() {
               <b>Profit + runway</b>
             </div>
             <div className="case-fact">
-              <span className="mono">Stack</span>
-              <b>React + TypeScript</b>
+              <span className="mono">Build</span>
+              <b>AI-assisted build (Claude, Codex)</b>
             </div>
             <div className="case-fact">
               <span className="mono">Delivery</span>
@@ -235,12 +235,12 @@ export default function WwmHomesteadCaseStudy() {
           <h2 className="dsp">Product UI for a planning problem with real constraints.</h2>
         </div>
         <div className="case-proof-list">
-          <span>Information architecture</span>
+          <span>Navigation &amp; screen structure</span>
           <span>Planning workflows</span>
           <span>Constraint-aware recommendations</span>
           <span>Dashboard design</span>
           <span>Material runway modeling</span>
-          <span>React + TypeScript implementation</span>
+          <span>AI-assisted build, designer-directed</span>
           <span>Local save / JSON share</span>
           <span>Cloudflare delivery</span>
         </div>

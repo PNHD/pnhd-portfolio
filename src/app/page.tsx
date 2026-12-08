@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { experiences } from "@/data/portfolio";
 import { verifiedCapabilityGroups } from "@/data/portfolio-capabilities";
-import { independentProjects } from "@/data/independent-projects";
+import { independentProjects, lazadaCase } from "@/data/independent-projects";
 import {
   refreshedSiteConfig as siteConfig,
   workItems,
@@ -9,14 +9,14 @@ import {
 import { dribbbleImage } from "@/lib/dribbble-image";
 
 const MARQUEE = [
-  "Product UI",
-  "Visual Design",
-  "E-commerce",
   "AI Creative",
+  "Campaign Visuals",
+  "E-commerce",
+  "AI Image + Video",
+  "Product UI",
   "Motion",
   "Figma",
   "Design Systems",
-  "3D",
 ];
 
 const SERVICES = [
@@ -47,11 +47,11 @@ const FEATURED_HREFS = [
   "https://dribbble.com/shots/16308893-80-s-Style-Animation-Loop",
 ];
 
-const SHOWCASE_HREFS = [
-  FEATURED_HREFS[0],
-  FEATURED_HREFS[2],
-  FEATURED_HREFS[4],
-  FEATURED_HREFS[6],
+const showcase = [
+  { src: "/projects/lazada-12-12/backdrop-main.webp", title: "Lazada 12.12", category: "Campaign" },
+  { src: "/projects/thien-kim-collage.webp", title: "Thiên Kim", category: "AI image + video" },
+  { src: "/projects/lazada-12-12/communication-banner.webp", title: "Kick-off agenda", category: "Event" },
+  { src: "/projects/helix-crypto-ui-kit.jpg", title: "Helix UI Kit", category: "Design system" },
 ];
 
 const featured = FEATURED_HREFS.flatMap((href) => {
@@ -59,14 +59,12 @@ const featured = FEATURED_HREFS.flatMap((href) => {
   return item ? [item] : [];
 });
 
-const featuredProjects = ["Nexus UI Kit", "Northstar RevOps", "Thiên Kim"].flatMap((title) =>
-  independentProjects.filter((project) => project.title === title)
-);
-
-const showcase = SHOWCASE_HREFS.flatMap((href) => {
-  const item = workItems.find((work) => work.href === href);
-  return item ? [item] : [];
-});
+const featuredProjects = [
+  lazadaCase,
+  ...["Thiên Kim", "Nexus UI Kit"].flatMap((title) =>
+    independentProjects.filter((project) => project.title === title)
+  ),
+];
 
 export default function Home() {
   return (
@@ -74,20 +72,20 @@ export default function Home() {
       <section className="hero wrap">
         <div className="hero-text">
           <div className="hero-eyebrow mono rise r1">
-            Product &amp; Visual Designer · Ho Chi Minh City
+            Graphic &amp; AI Creative Designer · Ho Chi Minh City
           </div>
           <h1 className="h1 dsp rise r2">
-            Digital products, visual systems and creative work built to be{" "}
+            Campaign visuals, AI-assisted creative and digital products built to be{" "}
             <span className="em hero-em">clear, coherent and ready to ship</span>.
           </h1>
           <p className="hero-sub rise r3">
-            I work across mobile and web UI, e-commerce creative, illustration, motion and
-            AI-assisted production — combining visual craft with product thinking and
-            implementation-aware workflows.
+            I design e-commerce and campaign creative, direct AI image and video production
+            with clear quality checks, and design mobile and web UI. Recent client work
+            includes Lazada&apos;s Mega 12.12 kick-off.
           </p>
           <div className="hero-role-line rise r3" aria-label="Recruiter proof">
             <span>Professional design experience since 2016</span>
-            <span>Open to remote / relocation</span>
+            <span>On-site / Hybrid in HCMC · Remote</span>
           </div>
           <div className="hero-role-line rise r3" aria-label="Professional experience">
             <span>Experience includes S3Corp · Lazada · Shopline · Select Technology</span>
@@ -97,9 +95,19 @@ export default function Home() {
               View selected work <span className="arr">→</span>
             </Link>
             <Link className="btn btn-ghost" href="/#contact">Contact / Let&apos;s talk</Link>
+            <a
+              className="btn btn-ghost"
+              href="/cv/Dang-Pham-CV-AI-Creative.pdf"
+              target="_blank"
+              rel="noopener"
+              data-analytics-placement="hero_cv"
+              data-analytics-label="cv ai creative"
+            >
+              Download CV
+            </a>
           </div>
           <div className="hero-foot rise r5">
-            <span>Open to product, visual and digital design opportunities</span>
+            <span>Open to graphic, AI creative and UI design roles</span>
             <span className="ln" />
             <span>2026</span>
           </div>
@@ -110,14 +118,9 @@ export default function Home() {
             <div key={col} className={`sc-col sc-col-${col === 0 ? "a" : "b"}`}>
               <div className="sc-track">
                 {[...showcase, ...showcase].map((item, i) => (
-                  <div className="sc-card" key={`${item.href}-${i}`}>
+                  <div className="sc-card" key={`${item.src}-${i}`}>
                     <div className="sc-thumb sc-thumb-real">
-                      <img
-                        src={dribbbleImage(item.image, 640)}
-                        srcSet={`${dribbbleImage(item.image, 480)} 480w, ${dribbbleImage(item.image, 800)} 800w`}
-                        sizes="260px"
-                        alt=""
-                      />
+                      <img src={item.src} alt="" loading={i < 2 ? undefined : "lazy"} />
                     </div>
                     <div className="sc-meta">
                       <span className="sc-name dsp">{item.title}</span>
@@ -169,7 +172,7 @@ export default function Home() {
               <h3 className="dsp">Creative systems for digital surfaces.</h3>
               <p>E-commerce and promotional creative, web visuals, illustration systems, iconography and motion.</p>
               <div className="wtags"><span className="wtag">E-commerce creative</span><span className="wtag">Illustration</span><span className="wtag">Motion</span></div>
-              <div className="project-links"><Link href="/illustration-portfolio">Soft Systems →</Link><Link href="/work">Selected visual archive →</Link></div>
+              <div className="project-links"><Link href="/projects/lazada-12-12">Lazada 12.12 →</Link><Link href="/illustration-portfolio">Soft Systems →</Link><Link href="/work">Selected visual archive →</Link></div>
             </div>
           </article>
           <article className="project-card reveal">
@@ -188,11 +191,11 @@ export default function Home() {
         <div className="reveal section-intro-row">
           <div>
             <div className="kicker">Featured Case Studies</div>
-            <h2 className="stitle dsp">Deep product and creative proof for recruiter review.</h2>
+            <h2 className="stitle dsp">Client campaign work, AI production and UI systems.</h2>
           </div>
           <p className="section-note">
-            Three self-directed cases selected for UI systems, complex product workflows and
-            AI-assisted creative production. The full breadth remains in the work archive.
+            One shipped client campaign for Lazada, plus two self-directed cases for AI-assisted
+            production and UI systems. The full breadth remains in the work archive.
           </p>
         </div>
 
@@ -207,8 +210,8 @@ export default function Home() {
                   loading="lazy"
                 />
                 <div className="project-visual-top mono">
-                  <span>Independent / 0{index + 1}</span>
-                  <span>2026</span>
+                  <span>{project.label ?? `Independent / 0${index + 1}`}</span>
+                  <span>{project.year ?? "2026"}</span>
                 </div>
                 <div className="project-visual-center">
                   <span className="project-mark" aria-hidden="true" />
@@ -485,8 +488,8 @@ export default function Home() {
               <span className="em">feel ready to ship</span>?
             </h2>
             <p>
-              Open to product, visual and digital design opportunities. Based in Ho Chi Minh City;
-              open to remote / relocation, contract and selected freelance work.
+              Open to graphic, AI creative and UI design roles. Based in Ho Chi Minh City;
+              open to on-site or hybrid roles in HCMC, remote, contract and selected freelance work.
             </p>
             <div className="contact-actions">
               <a
@@ -502,6 +505,14 @@ export default function Home() {
               <Link className="btn btn-line-d" href="/work">
                 View full work
               </Link>
+            </div>
+            <div className="socials">
+              <a className="social" href="/cv/Dang-Pham-CV-AI-Creative.pdf" target="_blank" rel="noopener" data-analytics-placement="contact_cv" data-analytics-label="cv ai creative">
+                CV · Graphic &amp; AI Creative ↓
+              </a>
+              <a className="social" href="/cv/Dang-Pham-CV-UIUX.pdf" target="_blank" rel="noopener" data-analytics-placement="contact_cv" data-analytics-label="cv ui ux">
+                CV · UI / UX ↓
+              </a>
             </div>
             <div className="socials">
               <a

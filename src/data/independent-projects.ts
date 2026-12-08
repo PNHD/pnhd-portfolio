@@ -9,6 +9,23 @@ export type IndependentProject = {
   caseHref?: string;
   repoHref?: string;
   liveHref?: string;
+  /** Card label override, e.g. client work instead of "Independent / 0n". */
+  label?: string;
+  year?: string;
+};
+
+export const lazadaCase: IndependentProject = {
+  title: "Lazada 12.12 Mega Kick-off",
+  eyebrow: "Freelance client work · Lazada Vietnam",
+  description:
+    "Event and campaign visuals for Lazada's Mega 12.12 & Tết 2025 seller kick-off: stage backdrops, agenda banners, invitation, hashtag lockups and print standees, adapted from Lazada's campaign key visual.",
+  tags: ["Campaign creative", "Event design", "E-commerce"],
+  caseHref: "/projects/lazada-12-12",
+  accent: "Campaign event system",
+  thumbnail: "/projects/lazada-12-12/backdrop-main.webp",
+  thumbnailAlt: "Lazada Mega 12.12 kick-off stage backdrop with the Lazzie mascot",
+  label: "Client work / Lazada",
+  year: "2024",
 };
 
 export const independentProjects: IndependentProject[] = [

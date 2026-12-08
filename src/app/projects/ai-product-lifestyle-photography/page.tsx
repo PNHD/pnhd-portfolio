@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: photographyPath },
   robots: { index: true, follow: true },
-  openGraph: { title: photographyProject.title, description, url: photographyPath, type: "article" },
+  openGraph: { title: photographyProject.title, description, url: photographyPath, type: "article", images: ["/opengraph-image"] },
 };
 
 const productImages = [

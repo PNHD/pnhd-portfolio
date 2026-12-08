@@ -1,9 +1,9 @@
 export const refreshedSiteConfig = {
   name: "Dang Pham",
-  title: "Product & Visual Designer",
+  title: "Graphic & AI Creative Designer",
   tagline: "Digital products, visual systems and creative work ready to ship.",
   description:
-    "Product & Visual Designer in Ho Chi Minh City working across mobile and web UI, visual and digital design, e-commerce creative, illustration, motion and AI-assisted creative workflows.",
+    "Graphic & AI Creative Designer in Ho Chi Minh City: e-commerce and campaign creative (including Lazada 12.12), AI image and video production, mobile and web UI, illustration and motion.",
   url: "https://dangpham.pages.dev",
   email: "phamnhathaidang@gmail.com",
   links: {

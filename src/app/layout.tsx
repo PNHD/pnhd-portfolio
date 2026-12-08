@@ -12,7 +12,7 @@ import "./thien-kim-media.css";
 import "./accessibility.css";
 
 const publicPositioning = {
-  title: "Product & Visual Designer",
+  title: "Graphic & AI Creative Designer",
   description:
     "Product and visual designer in Ho Chi Minh City working across B2B SaaS product UI, e-commerce operations, visual systems and AI-assisted creative workflows.",
 } as const;
