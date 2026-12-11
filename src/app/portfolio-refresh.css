@@ -561,3 +561,9 @@
 @media (max-width: 1080px) {
   .project-card:last-child .project-visual-thumb { min-height: 220px; }
 }
+
+/* Mobile: keep a short strip of real work under the hero instead of hiding it */
+@media (max-width: 920px) {
+  .hero-showcase { display: grid; height: 300px; }
+  .hero-showcase .sc-tag { display: none; }
+}

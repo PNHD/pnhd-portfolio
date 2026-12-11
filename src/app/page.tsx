@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { experiences } from "@/data/portfolio";
 import { verifiedCapabilityGroups } from "@/data/portfolio-capabilities";
-import { independentProjects, lazadaCase } from "@/data/independent-projects";
+import { independentProjects } from "@/data/independent-projects";
+import { photographyPath, photographyProject } from "@/data/photography-preview";
 import {
   refreshedSiteConfig as siteConfig,
   workItems,
@@ -9,49 +10,32 @@ import {
 import { dribbbleImage } from "@/lib/dribbble-image";
 
 const MARQUEE = [
-  "AI Creative",
   "Campaign Visuals",
-  "E-commerce",
+  "E-commerce Creative",
+  "Social Graphics",
   "AI Image + Video",
-  "Product UI",
+  "Print",
   "Motion",
-  "Figma",
+  "Product UI",
   "Design Systems",
 ];
-
-const SERVICES = [
-  {
-    eyebrow: "Service 01 · SaaS / Product",
-    title: "Product UI Polish Sprint",
-    description:
-      "For working SaaS products that need a clearer, more consistent and production-ready interface without a full rebuild.",
-    tags: ["UI audit", "Key screens", "Responsive", "Components", "Developer handoff"],
-  },
-  {
-    eyebrow: "Service 02 · E-commerce / Creative",
-    title: "AI-Assisted Creative Sprint",
-    description:
-      "For digital brands that need more campaign and product-creative variations while keeping visual direction, product accuracy and quality control intact.",
-    tags: ["Static creative", "AI image", "Motion", "Video", "Source files"],
-  },
-] as const;
 
 const FEATURED_HREFS = [
   "https://dribbble.com/shots/12877734-Luxrious-Fashion-Web-Design",
   "https://dribbble.com/shots/11126436-Divine-Experience-Landing-Page",
   "https://dribbble.com/shots/11430675-G-A-T-Sneaker-Shop-App-UI-Kit",
   "https://dribbble.com/shots/11333730-Nike-Web-UI-Design",
-  "https://dribbble.com/shots/14781306-iOS-14-Glossy-icons-Dark-Light-Versions-492-icons",
+  "https://dribbble.com/shots/11292018-Veloconti-Food-Delivery-App",
   "https://dribbble.com/shots/11131772-Food-Delivery-App",
   "https://dribbble.com/shots/11912884-3D-Sushi-Illustration",
   "https://dribbble.com/shots/16308893-80-s-Style-Animation-Loop",
 ];
 
 const showcase = [
-  { src: "/projects/lazada-12-12/backdrop-main.webp", title: "Lazada 12.12", category: "Campaign" },
-  { src: "/projects/thien-kim-collage.webp", title: "Thiên Kim", category: "AI image + video" },
-  { src: "/projects/lazada-12-12/communication-banner.webp", title: "Kick-off agenda", category: "Event" },
-  { src: "/projects/helix-crypto-ui-kit.jpg", title: "Helix UI Kit", category: "Design system" },
+  { src: photographyProject.thumbnail, href: photographyPath, title: "Product Photos", category: "AI imagery" },
+  { src: "/projects/thien-kim-collage.webp", href: "/projects/thien-kim", title: "Thiên Kim", category: "AI image + video" },
+  { src: "/projects/nexus-ui-kit.jpg", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
+  { src: "/projects/helix-crypto-ui-kit.jpg", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
 ];
 
 const featured = FEATURED_HREFS.flatMap((href) => {
@@ -60,7 +44,7 @@ const featured = FEATURED_HREFS.flatMap((href) => {
 });
 
 const featuredProjects = [
-  lazadaCase,
+  photographyProject,
   ...["Thiên Kim", "Nexus UI Kit"].flatMap((title) =>
     independentProjects.filter((project) => project.title === title)
   ),
@@ -75,20 +59,16 @@ export default function Home() {
             Graphic &amp; AI Creative Designer · Ho Chi Minh City
           </div>
           <h1 className="h1 dsp rise r2">
-            Campaign visuals, AI-assisted creative and digital products built to be{" "}
-            <span className="em hero-em">clear, coherent and ready to ship</span>.
+            Campaign, e-commerce and social visuals,{" "}
+            <span className="em hero-em">from brief to final files</span>.
           </h1>
           <p className="hero-sub rise r3">
-            I design e-commerce and campaign creative, direct AI image and video production
-            with clear quality checks, and design mobile and web UI. Recent client work
-            includes Lazada&apos;s Mega 12.12 kick-off.
+            I design promotional and e-commerce creative, produce AI-assisted image and video
+            content, and design web and mobile UI. Designing professionally since 2016 for
+            in-house teams and clients including Lazada, Shopline and S3Corp.
           </p>
-          <div className="hero-role-line rise r3" aria-label="Recruiter proof">
-            <span>Professional design experience since 2016</span>
-            <span>On-site / Hybrid in HCMC · Remote</span>
-          </div>
-          <div className="hero-role-line rise r3" aria-label="Professional experience">
-            <span>Experience includes S3Corp · Lazada · Shopline · Select Technology</span>
+          <div className="hero-role-line rise r3">
+            <span>Ho Chi Minh City · On-site, hybrid or remote</span>
           </div>
           <div className="hero-cta rise r4">
             <Link className="btn btn-accent" href="/#projects">
@@ -113,12 +93,18 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-showcase rise r3" aria-hidden="true">
+        <div className="hero-showcase rise r3" aria-label="Selected work">
           {[0, 1].map((col) => (
             <div key={col} className={`sc-col sc-col-${col === 0 ? "a" : "b"}`}>
-              <div className="sc-track">
-                {[...showcase, ...showcase].map((item, i) => (
-                  <div className="sc-card" key={`${item.src}-${i}`}>
+              <div className="sc-track" style={{ "--sc-speed": col === 0 ? "28s" : "33s" } as React.CSSProperties}>
+                {[...(col === 0 ? showcase : [...showcase].reverse()), ...(col === 0 ? showcase : [...showcase].reverse())].map((item, i) => (
+                  <Link
+                    className="sc-card"
+                    href={item.href}
+                    key={`${item.src}-${i}`}
+                    // ponytail: only column A's first cycle is exposed; the rest are visual loop duplicates
+                    {...(col === 0 && i < showcase.length ? {} : { "aria-hidden": true, tabIndex: -1 })}
+                  >
                     <div className="sc-thumb sc-thumb-real">
                       <img src={item.src} alt="" loading={i < 2 ? undefined : "lazy"} />
                     </div>
@@ -126,7 +112,7 @@ export default function Home() {
                       <span className="sc-name dsp">{item.title}</span>
                       <span className="sc-tag">{item.category}</span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -134,7 +120,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="marquee">
+      <div className="marquee" aria-hidden="true">
         <div className="mq-track">
           {[...MARQUEE, ...MARQUEE].map((m, i) => (
             <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 30 }}>
@@ -145,57 +131,14 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="section wrap" id="hiring-focus" data-analytics-section="hiring_focus">
-        <div className="reveal section-intro-row">
-          <div>
-            <div className="kicker">Hiring Focus</div>
-            <h2 className="stitle dsp">What are you hiring for?</h2>
-          </div>
-          <p className="section-note">
-            Three clear lenses for recruiter and client discovery, each linked to portfolio evidence.
-          </p>
-        </div>
-
-        <div className="project-grid">
-          <article className="project-card reveal">
-            <div className="project-body">
-              <div className="project-eyebrow mono">Product / UI / UX</div>
-              <h3 className="dsp">Interfaces and connected workflows.</h3>
-              <p>Mobile and web interfaces, user flows, dashboards, responsive systems and interactive prototypes.</p>
-              <div className="wtags"><span className="wtag">Figma</span><span className="wtag">Responsive UI</span><span className="wtag">Information architecture</span></div>
-              <div className="project-links"><Link href="/projects/nexus-ui-kit">Nexus UI Kit →</Link><Link href="/projects/helix-crypto-ui-kit">Helix Crypto UI Kit →</Link><Link href="/projects/northstar-revops">Northstar RevOps →</Link></div>
-            </div>
-          </article>
-          <article className="project-card reveal">
-            <div className="project-body">
-              <div className="project-eyebrow mono">Visual / Graphic / Digital</div>
-              <h3 className="dsp">Creative systems for digital surfaces.</h3>
-              <p>E-commerce and promotional creative, web visuals, illustration systems, iconography and motion.</p>
-              <div className="wtags"><span className="wtag">E-commerce creative</span><span className="wtag">Illustration</span><span className="wtag">Motion</span></div>
-              <div className="project-links"><Link href="/projects/lazada-12-12">Lazada 12.12 →</Link><Link href="/illustration-portfolio">Soft Systems →</Link><Link href="/work">Selected visual archive →</Link></div>
-            </div>
-          </article>
-          <article className="project-card reveal">
-            <div className="project-body">
-              <div className="project-eyebrow mono">AI-assisted Creative</div>
-              <h3 className="dsp">Directed production with review built in.</h3>
-              <p>Art direction, visual quality review, identity consistency, image/video workflow and AI-assisted production.</p>
-              <div className="wtags"><span className="wtag">Art direction</span><span className="wtag">Visual QA</span><span className="wtag">Production workflow</span></div>
-              <div className="project-links"><Link href="/projects/thien-kim">Thiên Kim →</Link><Link href="/projects/adforge-creative-ops">AdForge Creative Ops →</Link></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section className="section wrap" id="projects" data-analytics-section="projects">
         <div className="reveal section-intro-row">
           <div>
             <div className="kicker">Featured Case Studies</div>
-            <h2 className="stitle dsp">Client campaign work, AI production and UI systems.</h2>
+            <h2 className="stitle dsp">E-commerce imagery, AI production and UI systems.</h2>
           </div>
           <p className="section-note">
-            One shipped client campaign for Lazada, plus two self-directed cases for AI-assisted
-            production and UI systems. The full breadth remains in the work archive.
+            Personal projects with the process, decisions and final files. Client work is listed under experience.
           </p>
         </div>
 
@@ -274,9 +217,6 @@ export default function Home() {
             <div className="kicker">Professional Experience</div>
             <h2 className="stitle dsp">Professional design work across product, visual and digital teams.</h2>
           </div>
-          <p className="section-note">
-            Professional history is distinct from the self-directed cases above.
-          </p>
         </div>
         <div className="exp">
           {experiences.map((x) => (
@@ -402,43 +342,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap" id="services" data-analytics-section="services">
-        <div className="reveal section-intro-row">
-          <div>
-            <div className="kicker">Freelance Services</div>
-            <h2 className="stitle dsp">Two focused ways to work together.</h2>
-          </div>
-          <p className="section-note">
-            A bounded sprint can grow into ongoing product or creative support when it is the right fit.
-          </p>
-        </div>
-        <div className="project-grid">
-          {SERVICES.map((service) => (
-            <article className="project-card reveal" key={service.title}>
-              <div className="project-body">
-                <div className="project-eyebrow mono">{service.eyebrow}</div>
-                <h3 className="dsp">{service.title}</h3>
-                <p>{service.description}</p>
-                <div className="wtags">
-                  {service.tags.map((tag) => <span className="wtag" key={tag}>{tag}</span>)}
-                </div>
-                <div className="project-links">
-                  <a
-                    href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(service.title)}`}
-                    data-analytics-placement="home_services"
-                    data-analytics-section-context="services"
-                    data-analytics-label={service.title}
-                    data-ph-sensitive
-                  >
-                    Ask about this service →
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="section wrap" id="about" data-analytics-section="about">
         <div className="reveal">
           <div className="kicker">About</div>
@@ -484,8 +387,8 @@ export default function Home() {
             </span>
             <div className="contact-kick">Contact</div>
             <h2 className="dsp">
-              Have a product or creative system that needs to{" "}
-              <span className="em">feel ready to ship</span>?
+              Hiring for{" "}
+              <span className="em">campaign, e-commerce or product</span> design?
             </h2>
             <p>
               Open to graphic, AI creative and UI design roles. Based in Ho Chi Minh City;

@@ -1,7 +1,7 @@
 export const refreshedSiteConfig = {
   name: "Dang Pham",
   title: "Graphic & AI Creative Designer",
-  tagline: "Digital products, visual systems and creative work ready to ship.",
+  tagline: "Campaign, e-commerce and social visuals, from brief to final files.",
   description:
     "Graphic & AI Creative Designer in Ho Chi Minh City: e-commerce and campaign creative (including Lazada 12.12), AI image and video production, mobile and web UI, illustration and motion.",
   url: "https://dangpham.pages.dev",
@@ -48,7 +48,7 @@ export const workCategories: ("All" | WorkCategory)[] = [
 
 export const workItems: WorkItem[] = [
   {
-    title: "Luxrious — Fashion Web Design",
+    title: "Luxurious — Fashion Web Design",
     category: "Digital / Web",
     tags: ["Web Design", "Fashion", "Figma"],
     href: "https://dribbble.com/shots/12877734-Luxrious-Fashion-Web-Design",

@@ -37,3 +37,24 @@
   .reveal, .rise { transition: none !important; animation: none !important; }
   .hero-showcase .sc-card { transform: none !important; }
 }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent, #2F6BFF);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+main:focus { outline: none; }
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}

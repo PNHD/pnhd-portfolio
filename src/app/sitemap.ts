@@ -61,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    ...["wwm-build-lab", "wwm-homestead"].map((slug) => ({
+      url: `${siteConfig.url}/projects/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.url}/illustration-portfolio`,
       lastModified: now,

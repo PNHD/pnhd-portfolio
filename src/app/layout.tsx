@@ -14,7 +14,7 @@ import "./accessibility.css";
 const publicPositioning = {
   title: "Graphic & AI Creative Designer",
   description:
-    "Product and visual designer in Ho Chi Minh City working across B2B SaaS product UI, e-commerce operations, visual systems and AI-assisted creative workflows.",
+    "Graphic & AI Creative Designer in Ho Chi Minh City: campaign, e-commerce and social visuals, AI-assisted image and video, and web and mobile UI. Designing professionally since 2016.",
 } as const;
 
 export const metadata: Metadata = {
