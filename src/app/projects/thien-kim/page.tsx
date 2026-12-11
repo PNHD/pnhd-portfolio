@@ -157,16 +157,49 @@ export default function ThienKimCaseStudy() {
       </header>
 
       <nav className="case-jump" aria-label="Thiên Kim case study sections">
+        <a href="#video-outputs">Video</a>
         <a href="#brief">Overview</a>
         <a href="#visual-range">Visual range</a>
-        <a href="#continuity">Continuity</a>
-        <a href="#production">Workflow</a>
-        <a href="#routing">Routing</a>
-        <a href="#quality">QC</a>
-        <a href="#production-pack">Production pack</a>
-        <a href="#video-outputs">Video</a>
-        <a href="#system">Tools</a>
+        <a href="#workflow">Workflow</a>
       </nav>
+
+      <section className="case-detail-section tk-video-section" id="video-outputs">
+        <div className="case-section-split">
+          <div className="case-detail-head">
+            <div className="work-cat mono">Selected video outputs</div>
+            <h2 className="dsp">Four motion outputs from one character.</h2>
+          </div>
+          <p className="case-section-lede">
+            Each video keeps the same face through outfit, scene and camera changes.
+            More published outputs live on TikTok.
+          </p>
+        </div>
+
+        <div className="tk-video-grid">
+          {videos.map((video) => (
+            <figure className="tk-video-card" key={video.src}>
+              <div className="tk-video-stage">
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster={video.poster}
+                  aria-label={`Thiên Kim video output: ${video.title}`}
+                >
+                  <source src={video.src} type="video/mp4" />
+                  Your browser does not support the video element.
+                </video>
+              </div>
+              <figcaption>
+                <strong>{video.title}</strong>
+                <span>{video.note}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
 
       <section className="case-story-grid" id="brief">
         <div className="case-story-block">
@@ -212,9 +245,38 @@ export default function ThienKimCaseStudy() {
         </div>
       </section>
 
-      <ThienKimContinuity />
-      <ThienKimProduction />
-
+      {/* ponytail: native <details>, no JS; links to #continuity etc. auto-open it in Chromium */}
+      <details className="tk-workflow" id="workflow">
+        <summary>
+          <div>
+            <div className="work-cat mono">Workflow</div>
+            <h2 className="dsp">Lock the identity, plan the shot, route the motion, reject what drifts.</h2>
+          </div>
+          <span className="view-all" aria-hidden="true">
+            <span className="tk-toggle-open">Show the full workflow +</span>
+            <span className="tk-toggle-close">Hide workflow −</span>
+          </span>
+        </summary>
+        <ol className="tk-steps">
+          <li>
+            <b>Lock the identity</b>
+            <span>Face, hair and proportion anchors that every look must keep.</span>
+          </li>
+          <li>
+            <b>Plan the shot</b>
+            <span>Styling, scene and framing decided before anything is generated.</span>
+          </li>
+          <li>
+            <b>Route the motion</b>
+            <span>Pick the image-to-video route that fits the shot, not the other way round.</span>
+          </li>
+          <li>
+            <b>Review and reject</b>
+            <span>Outputs that break continuity are cut, not patched.</span>
+          </li>
+        </ol>
+        <ThienKimContinuity />
+        <ThienKimProduction />
       <section className="case-detail-section" id="production-pack">
         <div className="case-section-split">
           <div className="case-detail-head">
@@ -233,46 +295,11 @@ export default function ThienKimCaseStudy() {
           <span>TypeScript</span>
         </div>
       </section>
+        <ThienKimSystem />
+      </details>
 
-      <section className="case-detail-section tk-video-section" id="video-outputs">
-        <div className="case-section-split">
-          <div className="case-detail-head">
-            <div className="work-cat mono">Selected video outputs</div>
-            <h2 className="dsp">Four motion outputs are reviewable directly in the case study.</h2>
-          </div>
-          <p className="case-section-lede">
-            The videos are embedded as local portfolio assets rather than hidden behind
-            a social profile. TikTok remains an additional public-output channel, not the
-            only proof of the work.
-          </p>
-        </div>
 
-        <div className="tk-video-grid">
-          {videos.map((video) => (
-            <figure className="tk-video-card" key={video.src}>
-              <div className="tk-video-stage">
-                <video
-                  controls
-                  muted
-                  playsInline
-                  preload="metadata"
-                  poster={video.poster}
-                  aria-label={`Thiên Kim video output: ${video.title}`}
-                >
-                  <source src={video.src} type="video/mp4" />
-                  Your browser does not support the video element.
-                </video>
-              </div>
-              <figcaption>
-                <strong>{video.title}</strong>
-                <span>{video.note}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
-      <ThienKimSystem />
 
       <section className="case-detail-section case-result-section">
         <div>
@@ -291,27 +318,6 @@ export default function ThienKimCaseStudy() {
         </div>
       </section>
 
-      <section className="case-output-feature" id="output">
-        <div className="case-output-image">
-          <img
-            src="/projects/thien-kim/look-floral.webp"
-            alt="Thiên Kim in a floral dress in a sunlit stone alley"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="case-output-copy">
-          <div className="work-cat mono">Public output</div>
-          <h2 className="dsp">See the project in its short-form context.</h2>
-          <p>
-            The case study contains the system and selected media itself. The TikTok
-            account is linked for additional published outputs and public context.
-          </p>
-          <a className="btn btn-accent" href={TIKTOK} target="_blank" rel="noopener noreferrer">
-            Open @tieu.thienkim ↗
-          </a>
-        </div>
-      </section>
 
       <div className="case-next case-next-split">
         <Link

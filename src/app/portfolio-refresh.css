@@ -567,3 +567,93 @@
   .hero-showcase { display: grid; height: 300px; }
   .hero-showcase .sc-tag { display: none; }
 }
+
+/* Shorter homepage: 3-up compact work grid, folded earlier roles, skills inside About. */
+.selected-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+.selected-work-grid .wcard { padding: 10px; border-radius: 24px; }
+.selected-work-grid .wthumb { border-radius: 14px; }
+.selected-work-grid .wmeta { padding: 14px 6px 6px; }
+.selected-work-grid .wname { font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.selected-work-grid .wblurb,
+.selected-work-grid .wtags { display: none; }
+
+.exp-earlier { border-bottom: 1px solid var(--line); }
+.exp-earlier > summary {
+  padding: 20px 12px;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.exp-earlier > summary:hover { color: var(--ink); }
+.exp-earlier[open] > summary { border-bottom: 1px solid var(--line); }
+.exp-earlier .exp-row:last-child { border-bottom: 0; }
+
+#about .about-grid { grid-template-columns: 1fr; max-width: 64ch; }
+#about .skills-grid { margin-top: clamp(36px, 5vw, 56px); }
+#skills { scroll-margin-top: 110px; }
+
+@media (max-width: 920px) {
+  .selected-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .selected-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .selected-work-grid .wcard { padding: 7px; border-radius: 18px; }
+  .selected-work-grid .wthumb { border-radius: 11px; }
+  .selected-work-grid .wmeta { padding: 10px 4px 4px; }
+  .selected-work-grid .work-cat { font-size: .55rem; }
+  .selected-work-grid .wname { font-size: .9rem; }
+  .selected-work-grid .warrow { display: none; }
+}
+
+/* /work independent projects (7): lead card spans 2 so rows stay full - 4 across = 2+2 / 4, 2 across = 1 / 2 / 2 / 2. */
+.compact-project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.compact-project-grid > :first-child { grid-column: span 2; }
+@media (max-width: 1080px) { .compact-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .compact-project-grid { grid-template-columns: 1fr; } .compact-project-grid > :first-child { grid-column: auto; } }
+
+/* /work archive: column count comes from WorkGallery so rows are always full. */
+@media (min-width: 1081px) {
+  .archive-grid.archive-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-grid.archive-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .archive-grid.archive-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .archive-grid.archive-cols-4 .wblurb { display: none; }
+}
+.archive-more-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 220px;
+  padding: clamp(18px, 2vw, 26px);
+  text-decoration: none;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 16%, var(--glass)), var(--glass));
+}
+.archive-more-tile .view-all { align-self: flex-start; }
+@media (max-width: 680px) {
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .archive-grid .wcard { padding: 7px; border-radius: 18px; }
+  .archive-grid .wthumb { border-radius: 11px; }
+  .archive-grid .wmeta { padding: 10px 4px 4px; }
+  .archive-grid .work-cat { font-size: .55rem; }
+  .archive-grid .wname { font-size: .9rem; }
+  .archive-grid .wblurb,
+  .archive-grid .wtags,
+  .archive-grid .warrow { display: none; }
+  .archive-more-tile { min-height: 0; padding: 14px; }
+  .archive-more-tile .view-all { font-size: .72rem; padding: 8px 12px; }
+}
+
+/* Contact: email and phone written out, not hidden behind a button */
+.contact-lines {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 10px clamp(24px, 4vw, 48px);
+  margin: 26px 0 4px;
+}
+.contact-lines dt { color: var(--ink-2); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
+.contact-lines dd { margin: 4px 0 0; }
+.contact-lines a { color: var(--ink); font-size: clamp(1.02rem, 1.6vw, 1.25rem); font-weight: 600; letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere; }
+.contact-lines a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 680px) { .contact-lines { grid-template-columns: 1fr; } }

@@ -6,6 +6,7 @@ export const refreshedSiteConfig = {
     "Graphic & AI Creative Designer in Ho Chi Minh City: e-commerce and campaign creative (including Lazada 12.12), AI image and video production, mobile and web UI, illustration and motion.",
   url: "https://dangpham.pages.dev",
   email: "phamnhathaidang@gmail.com",
+  phone: "+84 89 999 7443",
   links: {
     linkedin: "https://linkedin.com/in/pnhd",
     dribbble: "https://dribbble.com/pnhd",

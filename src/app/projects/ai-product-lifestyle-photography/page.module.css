@@ -219,6 +219,10 @@
   .gallery {
     grid-template-columns: 1fr 1fr;
   }
+  /* 9 images: last one spans the row instead of sitting alone */
+  .gallery > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 365px) {

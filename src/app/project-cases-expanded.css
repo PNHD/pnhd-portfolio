@@ -663,3 +663,79 @@
   .case-output-copy { padding: 24px; }
   .case-next-split { flex-direction: column; align-items: flex-start; }
 }
+
+/* Concept cases: screenshots as a compact grid (click opens full size), workflow folded. */
+/* No orphan tiles: 3 across only when the count divides by 3; otherwise 2 across, and an odd count gets a full-width lead. */
+.case-screens-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-screens-compact > .case-screen-full { grid-column: auto; }
+.case-screens-odd > :first-child { grid-column: 1 / -1; }
+.case-screens-odd > :first-child img { aspect-ratio: 16 / 7; object-fit: cover; object-position: top center; }
+@media (min-width: 861px) {
+  .case-screens-3up { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-screens-3up > :first-child { grid-column: auto; }
+}
+.case-screens-compact .case-screen a { display: block; }
+.case-screens-compact .case-screen:not(.case-screen-full) img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+.case-screens-compact .case-screen-mobile {
+  grid-column: auto;
+  justify-self: stretch;
+  width: auto;
+}
+.case-screens-compact .case-screen-mobile img {
+  object-fit: contain;
+  background: var(--panel);
+}
+
+.case-fold > summary {
+  position: relative;
+  padding-right: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.case-fold > summary::-webkit-details-marker { display: none; }
+.case-fold > summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border: 1px solid var(--glass-brd);
+  border-radius: 50%;
+  color: var(--ink-2);
+  font-size: 1.1rem;
+}
+.case-fold[open] > summary::after { content: "−"; }
+.case-fold[open] > summary { margin-bottom: clamp(18px, 3vw, 28px); }
+
+
+/* No orphan rows in step rails, tool grids and fact rows:
+   desktop = one row with as many columns as items; narrower = 2 columns, odd last item spans the row. */
+.case-production-rail,
+.case-tool-grid,
+.facts {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+@media (max-width: 1080px) {
+  .case-production-rail,
+  .case-tool-grid,
+  .facts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-production-rail > :last-child:nth-child(odd),
+  .case-tool-grid > :last-child:nth-child(odd),
+  .facts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .case-tool-grid { grid-template-columns: 1fr; }
+}

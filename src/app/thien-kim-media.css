@@ -72,10 +72,10 @@
 
 .tk-video-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  width: min(100%, 840px);
-  margin: 34px auto 0;
+  width: 100%;
+  margin: 30px auto 0;
 }
 
 .tk-video-card {
@@ -142,6 +142,7 @@
   }
 
   .tk-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(100%, 720px);
   }
 }
@@ -182,10 +183,19 @@
   }
 
   .tk-video-grid {
-    grid-template-columns: 1fr;
-    width: min(100%, 360px);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 68%;
+    width: auto;
     gap: 12px;
-    margin-top: 28px;
+    margin-top: 24px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .tk-video-card {
+    scroll-snap-align: start;
   }
 }
 
@@ -194,3 +204,86 @@
     transition: none;
   }
 }
+
+/* Full workflow is collapsed by default so the case reads in a few screens. */
+.tk-workflow {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.tk-workflow > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tk-workflow > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tk-workflow > summary h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: -.03em;
+}
+
+.tk-workflow[open] > summary .tk-toggle-open,
+.tk-workflow:not([open]) > summary .tk-toggle-close {
+  display: none;
+}
+
+.tk-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.tk-steps li {
+  padding: 18px;
+  border: 1px solid var(--glass-brd);
+  border-radius: 18px;
+  background: var(--glass);
+  counter-increment: step;
+}
+
+.tk-steps li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--accent);
+}
+
+.tk-steps b {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+}
+
+.tk-steps span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .tk-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 8 looks as equal tiles: 4x2 on desktop, 2x4 on smaller screens. No featured span, so no holes or orphans. */
+.tk-look-grid .tk-look-featured { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+@media (max-width: 1080px) { .tk-look-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .tk-look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .tk-look-grid .tk-look-featured { aspect-ratio: 4 / 5; } }
