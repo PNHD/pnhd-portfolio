@@ -74,16 +74,16 @@ export default function Home() {
             <Link className="btn btn-accent" href="/#projects">
               View selected work <span className="arr">→</span>
             </Link>
-            <Link className="btn btn-ghost" href="/#contact">Contact / Let&apos;s talk</Link>
+            <Link className="btn btn-ghost" href="/#contact">Let&apos;s talk</Link>
             <a
-              className="btn btn-ghost"
+              className="btn btn-text"
               href="/cv/Dang-Pham-CV-AI-Creative.pdf"
               target="_blank"
               rel="noopener"
               data-analytics-placement="hero_cv"
               data-analytics-label="cv ai creative"
             >
-              Download CV
+              Download CV <span className="arr" aria-hidden="true">↓</span>
             </a>
           </div>
           <div className="hero-foot rise r5">
