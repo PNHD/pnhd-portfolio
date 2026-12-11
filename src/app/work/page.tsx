@@ -115,13 +115,16 @@ export default function Work() {
           </p>
         </div>
         <Link className="project-card" href="/illustration-portfolio">
-          <div className="project-visual project-visual-thumb">
-            <img
-              className="project-thumb-img"
-              src="/illustration-portfolio/soft-systems/welcome.svg"
-              alt="Soft Systems welcome illustration"
-              loading="lazy"
-            />
+          {/* Square scenes shown whole, 4 across (2x2 on phones), instead of one cropped banner */}
+          <div className="illo-strip">
+            {["welcome", "setup-automation", "no-search-results", "goal-achieved"].map((name) => (
+              <img
+                key={name}
+                src={`/illustration-portfolio/soft-systems/${name}.svg`}
+                alt={`Soft Systems ${name.replace(/-/g, " ")} illustration`}
+                loading="lazy"
+              />
+            ))}
           </div>
           <div className="project-body">
             <div className="project-eyebrow mono">Illustration / System</div>
