@@ -1,11 +1,9 @@
+/* Follows the site theme: --ink, --paper, --panel, --line come from globals (html.dark / light). */
 .page {
-  --ink: #1b2733;
-  --muted: #677482;
-  --blue: #3976e8;
-  --paper: #f7f8fa;
-  --line: #dce4ea;
+  --muted: var(--ink-2);
+  --blue: var(--accent);
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--paper);
   color: var(--ink);
   padding: 40px 24px 72px;
 }
@@ -86,12 +84,12 @@
 
 .primaryAction {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .secondaryAction {
   border: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--panel);
   color: var(--ink);
 }
 
@@ -101,7 +99,7 @@
 }
 
 .secondaryAction:hover {
-  border-color: #bcc8d2;
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
   background: var(--paper);
 }
 
@@ -120,11 +118,11 @@
 .sampleArt {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--panel);
 }
 
 .heroTile {
-  border: 1px solid rgba(220, 228, 234, 0.85);
+  border: 1px solid var(--line);
   border-radius: 20px;
 }
 
@@ -140,9 +138,9 @@
   left: 12px;
   bottom: 12px;
   padding: 6px 9px;
-  border: 1px solid rgba(220, 228, 234, 0.88);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   color: var(--ink);
   font-size: 11px;
   font-weight: 700;
@@ -259,7 +257,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: #ffffff;
+  background: var(--panel);
 }
 
 .sampleArt {
@@ -297,7 +295,7 @@
 .craftGrid > div {
   min-height: 210px;
   padding: 26px;
-  background: #ffffff;
+  background: var(--panel);
 }
 
 .footerCta {
