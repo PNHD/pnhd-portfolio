@@ -4,9 +4,41 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "3002"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3002"
+      ],
       "port": 3002,
       "cwd": "D:\\pnhd-portfolio"
+    },
+    {
+      "name": "portfolio-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "3004"],
+      "port": 3004
+    },
+    {
+      "name": "portfolio-refresh",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "../pnhd-portfolio-refresh",
+        "--",
+        "--port",
+        "3003"
+      ],
+      "port": 3003
+    },
+    {
+      "name": "icons-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["E:\\Projects\\PNHD-ICONS\\serve.mjs", "4173"],
+      "port": 4173
     }
   ]
 }

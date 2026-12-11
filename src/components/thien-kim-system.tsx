@@ -56,7 +56,7 @@ export function ThienKimSystem() {
         </div>
         <div className="case-tool-card">
           <span className="mono">MOTION</span>
-          <b>Kling / Dreamina</b>
+          <b>Kling 4.0 / Seedance 2.5</b>
           <p>Image-to-video options for shots that are suitable for direct motion generation.</p>
         </div>
         <div className="case-tool-card">
