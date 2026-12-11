@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { WorkGallery } from "@/components/work-gallery";
 import { independentProjects } from "@/data/independent-projects";
 import { photographyPreviewEnabled, photographyProject } from "@/data/photography-preview";
-import { portfolioEvidence, refreshedSiteConfig } from "@/data/portfolio-refresh";
+import { refreshedSiteConfig } from "@/data/portfolio-refresh";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Independent projects plus 89 source-linked visual works across digital design, product UI, motion, 3D, illustration and icon systems.",
+    "Case studies plus a curated archive of visual work across digital design, product UI, motion, 3D, illustration and icon systems.",
   alternates: { canonical: "/work" },
 };
 
@@ -27,30 +27,19 @@ export default function Work() {
           Products, interfaces and visual craft across formats.
         </h1>
         <p className="case-blurb">
-          Start with the independent projects for deeper product and production context,
-          then browse {portfolioEvidence.dribbbleShotCount} source-linked visual works
-          across digital/web design, product UI, motion, 3D, illustration and icon systems.
-          Earlier studies remain labeled as studies rather than client work.
+          Case studies first, then a curated archive of web, product UI, motion, 3D,
+          illustration and icon work. The complete set lives on Dribbble.
         </p>
-        <div className="hero-role-line archive-proof-line" aria-label="Archive coverage">
-          <span>{portfolioEvidence.dribbbleShotCount} source-linked works</span>
-          <span>{projects.length} independent case studies</span>
-          <span>No invented client outcomes</span>
-        </div>
       </div>
 
       <section className="archive-projects" aria-labelledby="archive-products-title">
         <div className="archive-section-head reveal">
           <div>
-            <div className="work-cat mono">Independent Projects</div>
+            <div className="work-cat mono">Case Studies</div>
             <h2 id="archive-products-title" className="dsp">
-              Deeper work: problem framing, systems and execution.
+              Problem framing, systems and execution.
             </h2>
           </div>
-          <p>
-            These projects show product thinking, visual direction, AI production
-            workflows and implementation alongside the broader visual archive.
-          </p>
         </div>
         <div className="project-grid compact-project-grid">
           {projects.map((project, index) => (
@@ -149,10 +138,6 @@ export default function Work() {
               Browse the full visual range by discipline.
             </h2>
           </div>
-          <p>
-            Every card keeps its own thumbnail, category and source link. Use the filters
-            to move between digital/web, product UI, motion, 3D/illustration and icon-system work.
-          </p>
         </div>
         <WorkGallery />
         <div className="archive-source-link mono">

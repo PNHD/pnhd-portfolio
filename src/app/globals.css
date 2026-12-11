@@ -243,8 +243,8 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .case-next:hover .cn-arr{transform:translate(8px,-8px)}
 
 /* reveal */
-.app.ready .reveal{opacity:0;transform:translateY(26px)}
-.app.ready .reveal.in{opacity:1;transform:none;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.app.ready .reveal{opacity:0;transform:translateY(16px)}
+.app.ready .reveal.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .wcard.reveal:nth-child(2){transition-delay:.07s}
 .wcard.reveal:nth-child(3){transition-delay:.04s}
 .wcard.reveal:nth-child(4){transition-delay:.07s}

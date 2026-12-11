@@ -12,11 +12,14 @@ import { dribbbleImage } from "@/lib/dribbble-image";
 
 type Filter = "All" | WorkCategory;
 
+// ponytail: title filter keeps practice shots (Daily UI, copywork, Dribbble invites) off-site; the full set stays on Dribbble
+const PRACTICE = /daily ui|copywork|dribbble invite|hello dribbble|facebook redesign/i;
+
 const archiveItems = [
   ...workItems,
   ...pageOneExtraWorkItems,
   ...legacyExtraWorkItems,
-];
+].filter((item) => !PRACTICE.test(item.title));
 
 export function WorkGallery() {
   const [filter, setFilter] = useState<Filter>("All");
