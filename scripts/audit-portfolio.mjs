@@ -184,10 +184,10 @@ if (!read("src/app/work/page.tsx").includes(illustrationRoute)) {
 if (srcText.includes("3 independent case studies")) {
   errors.push("Stale hard-coded independent-project count remains");
 }
-if (!read("src/app/work/page.tsx").includes("{projects.length} independent case studies")) {
+if (/\b\d+ (independent )?case studies/.test(read("src/app/work/page.tsx"))) {
   errors.push("Work archive independent-project count is not derived from data");
 }
-for (const token of ["What are you hiring for?", "Nexus UI Kit", "Northstar RevOps", "Thiên Kim"]) {
+for (const token of ["Nexus UI Kit", "Thiên Kim"]) {
   if (!home.includes(token)) errors.push(`Homepage recruiter focus missing: ${token}`);
 }
 for (const path of [

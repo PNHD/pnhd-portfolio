@@ -93,12 +93,18 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-showcase rise r3" aria-hidden="true">
+        <div className="hero-showcase rise r3" aria-label="Selected work">
           {[0, 1].map((col) => (
             <div key={col} className={`sc-col sc-col-${col === 0 ? "a" : "b"}`}>
               <div className="sc-track" style={{ "--sc-speed": col === 0 ? "28s" : "33s" } as React.CSSProperties}>
                 {[...(col === 0 ? showcase : [...showcase].reverse()), ...(col === 0 ? showcase : [...showcase].reverse())].map((item, i) => (
-                  <Link className="sc-card" href={item.href} tabIndex={-1} key={`${item.src}-${i}`}>
+                  <Link
+                    className="sc-card"
+                    href={item.href}
+                    key={`${item.src}-${i}`}
+                    // ponytail: only column A's first cycle is exposed; the rest are visual loop duplicates
+                    {...(col === 0 && i < showcase.length ? {} : { "aria-hidden": true, tabIndex: -1 })}
+                  >
                     <div className="sc-thumb sc-thumb-real">
                       <img src={item.src} alt="" loading={i < 2 ? undefined : "lazy"} />
                     </div>
