@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { WorkGallery } from "@/components/work-gallery";
-import { independentProjects } from "@/data/independent-projects";
-import { photographyPreviewEnabled, photographyProject } from "@/data/photography-preview";
+import { independentProjects, lazadaCase } from "@/data/independent-projects";
 import { refreshedSiteConfig } from "@/data/portfolio-refresh";
 
 export const metadata: Metadata = {
@@ -13,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function Work() {
-  const projects = photographyPreviewEnabled ? [...independentProjects, photographyProject] : independentProjects;
+  // Client work leads (spans 2 columns in the compact grid), then the 6 independent projects.
+  const projects = [lazadaCase, ...independentProjects];
 
   return (
     <div className="archive wrap case">
@@ -52,8 +52,8 @@ export default function Work() {
                   loading="lazy"
                 />
                 <div className="project-visual-top mono">
-                  <span>Independent / 0{index + 1}</span>
-                  <span>2026</span>
+                  <span>{project.label ?? `Independent / 0${index}`}</span>
+                  <span>{project.year ?? "2026"}</span>
                 </div>
                 <div className="project-visual-center">
                   <span className="project-mark" aria-hidden="true" />
