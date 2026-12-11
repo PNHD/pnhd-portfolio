@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { experiences } from "@/data/portfolio";
 import { verifiedCapabilityGroups } from "@/data/portfolio-capabilities";
-import { independentProjects } from "@/data/independent-projects";
-import { photographyPath, photographyProject } from "@/data/photography-preview";
+import { independentProjects, lazadaCase } from "@/data/independent-projects";
 import {
   refreshedSiteConfig as siteConfig,
   workItems,
@@ -30,7 +29,7 @@ const FEATURED_HREFS = [
 ];
 
 const showcase = [
-  { src: photographyProject.thumbnail, href: photographyPath, title: "Product Photos", category: "AI imagery" },
+  { src: lazadaCase.thumbnail, href: "/projects/lazada-12-12", title: "Lazada 12.12", category: "Campaign creative" },
   { src: "/projects/thien-kim-collage.webp", href: "/projects/thien-kim", title: "Thiên Kim", category: "AI image + video" },
   { src: "/projects/nexus-ui-kit.jpg", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
   { src: "/projects/helix-crypto-ui-kit.jpg", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
@@ -42,7 +41,7 @@ const featured = FEATURED_HREFS.flatMap((href) => {
 });
 
 const featuredProjects = [
-  photographyProject,
+  lazadaCase,
   ...["Thiên Kim", "Nexus UI Kit"].flatMap((title) =>
     independentProjects.filter((project) => project.title === title)
   ),
@@ -136,7 +135,7 @@ export default function Home() {
             <h2 className="stitle dsp">E-commerce imagery, AI production and UI systems.</h2>
           </div>
           <p className="section-note">
-            Personal projects with the process, decisions and final files. Client work is listed under experience.
+            Client work and personal projects, each with the process, decisions and final files.
           </p>
         </div>
 
