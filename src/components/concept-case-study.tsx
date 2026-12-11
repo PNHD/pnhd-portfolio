@@ -103,13 +103,15 @@ export function ConceptCaseStudy({
               states and theme variants can be judged exactly as they ship.
             </p>
           </div>
-          <div className="case-screens">
+          <div className={`case-screens case-screens-compact${screens.length % 3 === 0 ? " case-screens-3up" : ""}${screens.length % 2 ? " case-screens-odd" : ""}`}>
             {screens.map((screen) => (
               <figure
                 className={`case-screen${screen.span ? ` case-screen-${screen.span}` : ""}`}
                 key={screen.src}
               >
-                <img src={screen.src} alt={screen.alt} loading="lazy" />
+                <a href={screen.src} target="_blank" rel="noopener" aria-label={`Open full size: ${screen.label}`}>
+                  <img src={screen.src} alt={screen.alt} loading="lazy" />
+                </a>
                 <figcaption className="mono">{screen.label}</figcaption>
               </figure>
             ))}
@@ -130,16 +132,11 @@ export function ConceptCaseStudy({
         </div>
       </section>
 
-      <section className="case-detail-section" id="workflow">
-        <div className="case-section-split">
-          <div className="case-detail-head">
-            <div className="work-cat mono">Core workflow</div>
-            <h2 className="dsp">The interface is organized around decisions and state changes.</h2>
-          </div>
-          <p className="case-section-lede">
-            The concept is intentionally interactive so the design can be judged against a real task flow instead of only a polished screenshot.
-          </p>
-        </div>
+      <details className="case-detail-section case-fold" id="workflow">
+        <summary>
+          <div className="work-cat mono">Core workflow · {workflow.length} steps</div>
+          <h2 className="dsp">The interface is organized around decisions and state changes.</h2>
+        </summary>
         <div className="case-production-rail">
           {workflow.map((step, index) => (
             <div className="case-production-step" key={step.title}>
@@ -149,7 +146,7 @@ export function ConceptCaseStudy({
             </div>
           ))}
         </div>
-      </section>
+      </details>
 
       <section className="case-detail-section" id="decisions">
         <div className="case-section-split">

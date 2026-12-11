@@ -20,14 +20,12 @@ const MARQUEE = [
   "Design Systems",
 ];
 
+// Soft Systems + these 5 = 6 cards: 3x2 on desktop, 2x3 on phones. Keep the total divisible by 2 and 3.
 const FEATURED_HREFS = [
   "https://dribbble.com/shots/12877734-Luxrious-Fashion-Web-Design",
   "https://dribbble.com/shots/11126436-Divine-Experience-Landing-Page",
   "https://dribbble.com/shots/11430675-G-A-T-Sneaker-Shop-App-UI-Kit",
-  "https://dribbble.com/shots/11333730-Nike-Web-UI-Design",
   "https://dribbble.com/shots/11292018-Veloconti-Food-Delivery-App",
-  "https://dribbble.com/shots/11131772-Food-Delivery-App",
-  "https://dribbble.com/shots/11912884-3D-Sushi-Illustration",
   "https://dribbble.com/shots/16308893-80-s-Style-Animation-Loop",
 ];
 
@@ -219,7 +217,7 @@ export default function Home() {
           </div>
         </div>
         <div className="exp">
-          {experiences.map((x) => (
+          {experiences.slice(0, 4).map((x) => (
             <div className="exp-row reveal" key={x.company + x.period}>
               <div className="exp-date mono">{x.period}</div>
               <div>
@@ -229,6 +227,19 @@ export default function Home() {
               </div>
             </div>
           ))}
+          <details className="exp-earlier">
+            <summary className="mono">Earlier roles · {experiences.length - 4} more</summary>
+            {experiences.slice(4).map((x) => (
+              <div className="exp-row" key={x.company + x.period}>
+                <div className="exp-date mono">{x.period}</div>
+                <div>
+                  <div className="exp-role dsp">{x.role}</div>
+                  <div className="exp-co mono">{x.company}</div>
+                  <p className="exp-desc">{x.description}</p>
+                </div>
+              </div>
+            ))}
+          </details>
         </div>
       </section>
 
@@ -238,9 +249,6 @@ export default function Home() {
             <div className="kicker">Selected Visual Work</div>
             <h2 className="stitle dsp">Visual craft across web, interface, motion and systems.</h2>
           </div>
-          <Link className="view-all" href="/work">
-            View full work <span>→</span>
-          </Link>
         </div>
 
         <div className="work-grid selected-work-grid">
@@ -292,7 +300,7 @@ export default function Home() {
                   className="work-real-img"
                   src={dribbbleImage(item.image, 1000)}
                   srcSet={`${dribbbleImage(item.image, 640)} 640w, ${dribbbleImage(item.image, 1000)} 1000w, ${dribbbleImage(item.image, 1400)} 1400w`}
-                  sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1320px) 46vw, 590px"
+                  sizes="(max-width: 680px) 46vw, (max-width: 1320px) 31vw, 400px"
                   alt={item.title}
                   loading="lazy"
                 />
@@ -323,24 +331,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap" id="skills">
-        <div className="reveal">
-          <div className="kicker">Capabilities &amp; Tools</div>
-          <h2 className="stitle dsp">Product, visual, motion and AI-assisted production capability.</h2>
-        </div>
-        <div className="skills-grid">
-          {verifiedCapabilityGroups.map((group) => (
-            <div className="skill-col reveal" key={group.h}>
-              <h4>{group.h}</h4>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="section wrap" id="about" data-analytics-section="about">
         <div className="reveal">
@@ -363,19 +353,18 @@ export default function Home() {
               <strong>clear, usable and visually coherent</strong>.
             </p>
           </div>
-          <div className="stats reveal">
-            {[
-              { num: "Since 2016", lab: "Professional design experience" },
-              { num: "Product", lab: "+ visual communication" },
-              { num: "Figma", lab: "+ Adobe workflow" },
-              { num: "AI Video", lab: "+ motion & 3D" },
-            ].map((s) => (
-              <div className="stat" key={s.lab}>
-                <div className="num dsp">{s.num}</div>
-                <div className="lab">{s.lab}</div>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div className="skills-grid" id="skills">
+          {verifiedCapabilityGroups.map((group) => (
+            <div className="skill-col reveal" key={group.h}>
+              <h4>{group.h}</h4>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -409,6 +398,24 @@ export default function Home() {
                 View full work
               </Link>
             </div>
+            <dl className="contact-lines">
+              <div>
+                <dt className="mono">Email</dt>
+                <dd>
+                  <a href={`mailto:${siteConfig.email}`} data-analytics-placement="contact_email" data-ph-sensitive>
+                    {siteConfig.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">Phone</dt>
+                <dd>
+                  <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} data-analytics-placement="contact_phone" data-ph-sensitive>
+                    {siteConfig.phone}
+                  </a>
+                </dd>
+              </div>
+            </dl>
             <div className="socials">
               <a className="social" href="/cv/Dang-Pham-CV-AI-Creative.pdf" target="_blank" rel="noopener" data-analytics-placement="contact_cv" data-analytics-label="cv ai creative">
                 CV · Graphic &amp; AI Creative ↓
