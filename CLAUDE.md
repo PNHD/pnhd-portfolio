@@ -21,7 +21,11 @@ Goal: support Visual, Marketing, Digital and Graphic Designer applications while
 ## Rules
 - Surgical patches only — never rewrite entire files without a concrete reason.
 - Mobile-first always.
-- Dark minimal style — do not change visual direction.
+- Visual direction: minimal, midnight palette (dark #06080F / light #EEF1F6, blue–violet–cyan aurora), Apple-style liquid glass. Keep it; don't change direction without asking.
+- Type: Inter for headings, body and UI; Instrument Serif italic for accents only; Space Mono for small uppercase labels only.
+- Shape: pill buttons and tags; concentric radii (outer radius = inner radius + padding).
+- Glass and motion stay CSS-first: no WebGL or animation libraries. Animate transform/opacity, respect prefers-reduced-motion; nav refraction is Chromium-only with a blur fallback.
+- Write `backdrop-filter` without a manual `-webkit-` copy: the CSS build adds the prefix, and a hand-written one after it drops the unprefixed property in Chrome.
 - No new dependencies without asking first.
 - Follow existing component naming convention.
 
