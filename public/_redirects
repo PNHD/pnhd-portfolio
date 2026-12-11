@@ -1,0 +1,5 @@
+# Removed case study (Dec 2026). Pages keeps serving deleted files from older deployments
+# unless the current deployment answers the path itself, so redirect them explicitly.
+/projects/ai-product-lifestyle-photography /work 301
+/projects/ai-product-lifestyle-photography/* /work 301
+/__photo-review-media/* /work 301
