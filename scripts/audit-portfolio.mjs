@@ -107,13 +107,13 @@ const thienKimMedia = [
   "/projects/thien-kim/look-blue-street.webp",
   "/projects/thien-kim/look-blue-home.webp",
   "/projects/thien-kim/video-green-poster.webp",
-  "/projects/thien-kim/video-country-poster.webp",
-  "/projects/thien-kim/video-tuscany-poster.webp",
-  "/projects/thien-kim/video-white-lace-poster.webp",
+  "/projects/thien-kim/video-lookbook-poster.webp",
+  "/projects/thien-kim/video-grey-knit-poster.webp",
+  "/projects/thien-kim/video-qipao-poster.webp",
   "/projects/thien-kim/video-green.mp4",
-  "/projects/thien-kim/video-country.mp4",
-  "/projects/thien-kim/video-tuscany.mp4",
-  "/projects/thien-kim/video-white-lace.mp4",
+  "/projects/thien-kim/video-lookbook.mp4",
+  "/projects/thien-kim/video-grey-knit.mp4",
+  "/projects/thien-kim/video-qipao.mp4",
 ];
 
 for (const mediaPath of thienKimMedia) {
