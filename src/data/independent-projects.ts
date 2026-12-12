@@ -22,7 +22,7 @@ export const lazadaCase: IndependentProject = {
   tags: ["Campaign creative", "Event design", "E-commerce"],
   caseHref: "/projects/lazada-12-12",
   accent: "Campaign event system",
-  thumbnail: "/projects/lazada-12-12/backdrop-main.webp",
+  thumbnail: "/projects/thumbs/lazada-12-12.webp",
   thumbnailAlt: "Lazada Mega 12.12 kick-off stage backdrop with the Lazzie mascot",
   label: "Client work / Lazada",
   year: "2024",
@@ -74,7 +74,7 @@ export const independentProjects: IndependentProject[] = [
     liveHref: "https://www.tiktok.com/@tieu.thienkim",
     caseHref: "/projects/thien-kim",
     accent: "AI content system",
-    thumbnail: "/projects/thien-kim-collage.webp",
+    thumbnail: "/projects/thumbs/thien-kim-collage.webp",
     thumbnailAlt: "Thiên Kim in a selected editorial look",
   },
   {
@@ -87,7 +87,7 @@ export const independentProjects: IndependentProject[] = [
     repoHref: "https://github.com/PNHD/nexus-ui-kit",
     caseHref: "/projects/nexus-ui-kit",
     accent: "Reusable UI system",
-    thumbnail: "/projects/nexus-ui-kit.jpg",
+    thumbnail: "/projects/thumbs/nexus-ui-kit.webp",
     thumbnailAlt: "Nexus UI Kit admin dashboard overview screen with revenue metrics and charts",
   },
   {
@@ -99,7 +99,7 @@ export const independentProjects: IndependentProject[] = [
     liveHref: "https://helixkit.pages.dev/",
     caseHref: "/projects/helix-crypto-ui-kit",
     accent: "Crypto design system",
-    thumbnail: "/projects/helix-crypto-ui-kit.jpg",
+    thumbnail: "/projects/thumbs/helix-crypto-ui-kit.webp",
     thumbnailAlt: "Helix Crypto UI Kit trading terminal screen with price chart and order book",
   },
 ];
