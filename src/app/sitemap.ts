@@ -61,11 +61,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    {
-      url: `${siteConfig.url}/illustration-portfolio`,
+    ...["illustration-portfolio", "icon-portfolio"].map((path) => ({
+      url: `${siteConfig.url}/${path}`,
       lastModified: now,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.8,
-    },
+    })),
   ];
 }
