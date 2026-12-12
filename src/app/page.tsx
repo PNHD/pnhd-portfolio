@@ -19,15 +19,14 @@ const MARQUEE = [
   "Design Systems",
 ];
 
-// Soft Systems + PNHD Icons + these 4 = 6 cards: 3x2 on desktop, 2x3 on phones. Keep the total divisible by 2 and 3.
+// Soft Systems + Riso Everyday + PNHD Icons + these 3 = 6 cards: 3x2 on desktop, 2x3 on phones. Keep the total divisible by 2 and 3.
 const FEATURED_HREFS = [
   "https://dribbble.com/shots/12877734-Luxrious-Fashion-Web-Design",
   "https://dribbble.com/shots/11126436-Divine-Experience-Landing-Page",
   "https://dribbble.com/shots/11430675-G-A-T-Sneaker-Shop-App-UI-Kit",
-  "https://dribbble.com/shots/11292018-Veloconti-Food-Delivery-App",
 ];
 
-// The two collection pages, as home cards (hero showcase + selected work).
+// The collection pages, as home cards (hero showcase + selected work).
 const collections = [
   {
     href: "/illustration-portfolio",
@@ -37,6 +36,15 @@ const collections = [
     category: "Illustration / System",
     blurb: "40-scene SaaS onboarding, empty-state, system-feedback and success illustration family.",
     tags: ["Illustration", "Visual System", "SVG"],
+  },
+  {
+    href: "/illustration-portfolio#riso-everyday",
+    src: "/illustration-portfolio/riso/deep-focus.svg",
+    title: "Riso Everyday — Animated Illustration Set",
+    short: "Riso Everyday",
+    category: "Illustration / Motion",
+    blurb: "12 riso-print vector scenes of everyday life, each looping a small animated moment.",
+    tags: ["Illustration", "Motion", "SVG"],
   },
   {
     href: "/icon-portfolio",
@@ -55,6 +63,7 @@ const showcase = [
   { src: "/projects/nexus-ui-kit.jpg", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
   { src: "/projects/helix-crypto-ui-kit.jpg", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
   { src: "/illustration-portfolio/soft-systems/welcome.svg", href: "/illustration-portfolio", title: "Soft Systems", category: "Illustration system" },
+  { src: "/illustration-portfolio/riso/celebrate.svg", href: "/illustration-portfolio#riso-everyday", title: "Riso Everyday", category: "Animated illustration" },
   { src: "/icon-portfolio/covers/ecommerce-neon.svg", href: "/icon-portfolio", title: "PNHD Icons", category: "Icon system" },
 ];
 
