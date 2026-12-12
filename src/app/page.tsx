@@ -19,13 +19,34 @@ const MARQUEE = [
   "Design Systems",
 ];
 
-// Soft Systems + these 5 = 6 cards: 3x2 on desktop, 2x3 on phones. Keep the total divisible by 2 and 3.
+// Soft Systems + PNHD Icons + these 4 = 6 cards: 3x2 on desktop, 2x3 on phones. Keep the total divisible by 2 and 3.
 const FEATURED_HREFS = [
   "https://dribbble.com/shots/12877734-Luxrious-Fashion-Web-Design",
   "https://dribbble.com/shots/11126436-Divine-Experience-Landing-Page",
   "https://dribbble.com/shots/11430675-G-A-T-Sneaker-Shop-App-UI-Kit",
   "https://dribbble.com/shots/11292018-Veloconti-Food-Delivery-App",
-  "https://dribbble.com/shots/16308893-80-s-Style-Animation-Loop",
+];
+
+// The two collection pages, as home cards (hero showcase + selected work).
+const collections = [
+  {
+    href: "/illustration-portfolio",
+    src: "/illustration-portfolio/soft-systems/welcome.svg",
+    title: "Soft Systems — Product Illustration System",
+    short: "Soft Systems",
+    category: "Illustration / System",
+    blurb: "40-scene SaaS onboarding, empty-state, system-feedback and success illustration family.",
+    tags: ["Illustration", "Visual System", "SVG"],
+  },
+  {
+    href: "/icon-portfolio",
+    src: "/icon-portfolio/covers/ecommerce-neon.svg",
+    title: "PNHD Icons — Animated Icon System",
+    short: "PNHD Icons",
+    category: "Icons / System",
+    blurb: "23 packs, 463 original icons, each in 16 styles with static SVG, animated SVG and Lottie.",
+    tags: ["Icons", "Motion", "Lottie"],
+  },
 ];
 
 const showcase = [
@@ -33,6 +54,8 @@ const showcase = [
   { src: "/projects/thien-kim-collage.webp", href: "/projects/thien-kim", title: "Thiên Kim", category: "AI image + video" },
   { src: "/projects/nexus-ui-kit.jpg", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
   { src: "/projects/helix-crypto-ui-kit.jpg", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
+  { src: "/illustration-portfolio/soft-systems/welcome.svg", href: "/illustration-portfolio", title: "Soft Systems", category: "Illustration system" },
+  { src: "/icon-portfolio/covers/ecommerce-neon.svg", href: "/icon-portfolio", title: "PNHD Icons", category: "Icon system" },
 ];
 
 const featured = FEATURED_HREFS.flatMap((href) => {
@@ -251,38 +274,34 @@ export default function Home() {
         </div>
 
         <div className="work-grid selected-work-grid">
-          <Link
-            className="wcard reveal work-real-card"
-            href="/illustration-portfolio"
-            data-analytics-event="work_opened"
-            data-analytics-placement="home_featured"
-            data-analytics-section-context="work"
-            data-analytics-label="Soft Systems — Product Illustration System"
-          >
-            <div className="wthumb work-real-thumb">
-              <img
-                className="work-real-img"
-                src="/illustration-portfolio/soft-systems/welcome.svg"
-                alt="Soft Systems welcome illustration"
-                loading="lazy"
-              />
-              <span className="warrow">→</span>
-            </div>
-            <div className="wmeta">
-              <div>
-                <div className="work-cat mono">Illustration / System</div>
-                <div className="wname dsp">Soft Systems — Product Illustration System</div>
-                <p className="wblurb">
-                  40-scene SaaS onboarding, empty-state, system-feedback and success illustration family.
-                </p>
-                <div className="wtags">
-                  {['Illustration', 'Visual System', 'SVG'].map((tag) => (
-                    <span key={tag} className="wtag">{tag}</span>
-                  ))}
+          {collections.map((c) => (
+            <Link
+              key={c.href}
+              className="wcard reveal work-real-card"
+              href={c.href}
+              data-analytics-event="work_opened"
+              data-analytics-placement="home_featured"
+              data-analytics-section-context="work"
+              data-analytics-label={c.title}
+            >
+              <div className="wthumb work-real-thumb">
+                <img className="work-real-img" src={c.src} alt={`${c.short} preview`} loading="lazy" />
+                <span className="warrow">→</span>
+              </div>
+              <div className="wmeta">
+                <div>
+                  <div className="work-cat mono">{c.category}</div>
+                  <div className="wname dsp">{c.title}</div>
+                  <p className="wblurb">{c.blurb}</p>
+                  <div className="wtags">
+                    {c.tags.map((tag) => (
+                      <span key={tag} className="wtag">{tag}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </Link>
+            </Link>
+          ))}
           {featured.map((item) => (
             <a
               key={item.href}

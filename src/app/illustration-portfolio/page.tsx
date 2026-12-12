@@ -191,6 +191,7 @@ export default function IllustrationPortfolioPage() {
           <h2>Vector illustration for product experiences.</h2>
         </div>
         <div className={styles.footerLinks}>
+          <Link href="/icon-portfolio">Icon portfolio</Link>
           <a href="https://dribbble.com/pnhd" target="_blank" rel="noreferrer">
             Dribbble
           </a>
