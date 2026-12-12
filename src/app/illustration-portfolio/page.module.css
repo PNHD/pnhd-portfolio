@@ -253,6 +253,12 @@
   gap: 16px;
 }
 
+.risoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .sampleCard {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -338,7 +344,8 @@
     padding-top: 34px;
   }
 
-  .stats {
+  .stats,
+  .risoGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -412,6 +419,7 @@
   }
 
   .sampleGrid,
+  .risoGrid,
   .craftGrid {
     grid-template-columns: 1fr;
   }

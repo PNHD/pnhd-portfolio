@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and the Riso Everyday animated scene set.",
 };
 
 const groups = [
@@ -54,6 +54,21 @@ const heroSamples = [
   ["No Search Results", "/illustration-portfolio/soft-systems/no-search-results.svg"],
   ["Access Denied", "/illustration-portfolio/soft-systems/access-denied.svg"],
   ["Goal Achieved", "/illustration-portfolio/soft-systems/goal-achieved.svg"],
+] as const;
+
+const risoScenes = [
+  ["Deep focus", "deep-focus"],
+  ["Video call", "video-call"],
+  ["Shopping day", "shopping"],
+  ["Reading nook", "reading"],
+  ["Morning yoga", "yoga"],
+  ["On the way", "delivery"],
+  ["Celebrate", "celebrate"],
+  ["Garden care", "garden"],
+  ["Off we go", "travel"],
+  ["Home cooking", "cooking"],
+  ["Big idea", "brainstorm"],
+  ["Dog walk", "dog-walk"],
 ] as const;
 
 const craftNotes = [
@@ -138,6 +153,36 @@ export default function IllustrationPortfolioPage() {
                 ))}
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section} id="riso-everyday">
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>Selected collection · Riso Everyday</p>
+            <h2>Animated riso-print scenes of everyday life</h2>
+          </div>
+          <p>
+            A self-directed 12-scene vector set. Three spot inks overprint like a risograph, with
+            grain, halftone and slight misregistration. Each scene loops a small acted moment in
+            CSS and holds still when reduced motion is on.
+          </p>
+        </div>
+
+        <div className={styles.risoGrid}>
+          {risoScenes.map(([title, file]) => (
+            <div className={styles.sampleCard} key={file}>
+              <div className={styles.sampleArt}>
+                <Image
+                  src={`/illustration-portfolio/riso/${file}.svg`}
+                  alt={`${title}, animated riso-style vector illustration`}
+                  width={800}
+                  height={600}
+                />
+              </div>
+              <div className={styles.sampleTitle}>{title}</div>
+            </div>
           ))}
         </div>
       </section>
