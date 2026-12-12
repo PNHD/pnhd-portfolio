@@ -59,9 +59,9 @@ const collections = [
 
 const showcase = [
   { src: lazadaCase.thumbnail, href: "/projects/lazada-12-12", title: "Lazada 12.12", category: "Campaign creative" },
-  { src: "/projects/thien-kim-collage.webp", href: "/projects/thien-kim", title: "Thiên Kim", category: "AI image + video" },
-  { src: "/projects/nexus-ui-kit.jpg", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
-  { src: "/projects/helix-crypto-ui-kit.jpg", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
+  { src: "/projects/thumbs/thien-kim-collage.webp", href: "/projects/thien-kim", title: "Thiên Kim", category: "AI image + video" },
+  { src: "/projects/thumbs/nexus-ui-kit.webp", href: "/projects/nexus-ui-kit", title: "Nexus UI Kit", category: "UI system" },
+  { src: "/projects/thumbs/helix-crypto-ui-kit.webp", href: "/projects/helix-crypto-ui-kit", title: "Helix UI Kit", category: "Design system" },
   { src: "/illustration-portfolio/soft-systems/welcome.svg", href: "/illustration-portfolio", title: "Soft Systems", category: "Illustration system" },
   { src: "/illustration-portfolio/riso/celebrate.svg", href: "/illustration-portfolio#riso-everyday", title: "Riso Everyday", category: "Animated illustration" },
   { src: "/icon-portfolio/covers/ecommerce-neon.svg", href: "/icon-portfolio", title: "PNHD Icons", category: "Icon system" },
@@ -135,7 +135,8 @@ export default function Home() {
                     {...(col === 0 && i < showcase.length ? {} : { "aria-hidden": true, tabIndex: -1 })}
                   >
                     <div className="sc-thumb sc-thumb-real">
-                      <img src={item.src} alt="" loading={i < 2 ? undefined : "lazy"} />
+                      {/* ponytail: all lazy — on phones the showcase sits below the hero text, and eager images made React preload 4 images ahead of the page; LCP is the h1, not these thumbs */}
+                      <img src={item.src} alt="" loading="lazy" />
                     </div>
                     <div className="sc-meta">
                       <span className="sc-name dsp">{item.title}</span>
