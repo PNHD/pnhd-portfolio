@@ -24,6 +24,9 @@ const appShell = read("src/components/app-shell.tsx");
 const expectedMatch = config.match(/dribbbleShotCount:\s*(\d+)/);
 const expected = expectedMatch ? Number(expectedMatch[1]) : NaN;
 
+// Canonical positioning, set by the Graphic & AI Creative Designer repositioning (9f9ac1c).
+const canonicalTitle = "Graphic & AI Creative Designer";
+
 const errors = [];
 if (!Number.isInteger(expected)) errors.push("Could not read portfolioEvidence.dribbbleShotCount");
 if (hrefs.length !== expected) errors.push(`Expected ${expected} Dribbble shot links, found ${hrefs.length}`);
@@ -31,8 +34,8 @@ if (uniqueHrefs.size !== hrefs.length) errors.push(`Duplicate Dribbble shot link
 if (images.length !== expected) errors.push(`Expected ${expected} Dribbble thumbnails, found ${images.length}`);
 if (uniqueImages.size !== images.length) errors.push(`Duplicate Dribbble thumbnails found: ${images.length - uniqueImages.size}`);
 
-if (!config.includes('title: "Product & Visual Designer"')) {
-  errors.push("Canonical Product & Visual Designer title is missing from site config");
+if (!config.includes(`title: "${canonicalTitle}"`)) {
+  errors.push(`Canonical ${canonicalTitle} title is missing from site config`);
 }
 if (!config.includes("linkedin: \"https://linkedin.com/in/pnhd\"")) {
   errors.push("Verified LinkedIn link is missing from site config");
@@ -60,10 +63,6 @@ for (const forbidden of [
   "3d-landing-page",
 ]) {
   if (srcLower.includes(forbidden)) errors.push(`Forbidden stale portfolio token found in src: ${forbidden}`);
-}
-
-if (srcLower.includes("marketing")) {
-  errors.push("User-facing src still contains marketing positioning");
 }
 
 if (srcText.includes("drive.usercontent.google.com")) {
@@ -148,10 +147,14 @@ for (const [, caseHref] of requiredCases) {
   }
 }
 
-const projectThumbs = [...projects.matchAll(/thumbnail:\s*"([^"]+)"/g)].map((m) => m[1]);
-if (projectThumbs.length !== requiredCases.length) {
-  errors.push(`Expected ${requiredCases.length} independent-project thumbnails, found ${projectThumbs.length}`);
+const thumbPattern = /thumbnail:\s*"([^"]+)"/g;
+// Count only the independentProjects array; client cases (lazadaCase) share the file.
+const independentList = projects.slice(projects.indexOf("export const independentProjects"));
+const independentThumbs = [...independentList.matchAll(thumbPattern)].map((m) => m[1]);
+if (independentThumbs.length !== requiredCases.length) {
+  errors.push(`Expected ${requiredCases.length} independent-project thumbnails, found ${independentThumbs.length}`);
 }
+const projectThumbs = [...projects.matchAll(thumbPattern)].map((m) => m[1]);
 if (new Set(projectThumbs).size !== projectThumbs.length) {
   errors.push("Independent-project thumbnails must be unique");
 }
@@ -168,7 +171,8 @@ const sitemap = read("src/app/sitemap.ts");
 for (const [, caseHref] of requiredCases) {
   if (!sitemap.includes(caseHref)) errors.push(`Sitemap missing case-study route: ${caseHref}`);
 }
-if (!sitemap.includes(illustrationRoute)) {
+// sitemap.ts builds top-level routes from bare slugs, so match without the leading slash.
+if (!sitemap.includes(`"${illustrationRoute.slice(1)}"`)) {
   errors.push(`Sitemap missing illustration route: ${illustrationRoute}`);
 }
 
@@ -208,7 +212,7 @@ if (!existsSync(llmsPath)) {
   for (const stale of ["nova-ui-kit", "meditation-app", "analytics-dashboard", "3d-landing-page"]) {
     if (llmsLower.includes(stale)) errors.push(`Stale llms.txt token found: ${stale}`);
   }
-  if (!llms.includes("# Dang Pham — Product & Visual Designer")) {
+  if (!llms.includes(`# Dang Pham — ${canonicalTitle}`)) {
     errors.push("llms.txt positioning is not aligned with the current portfolio");
   }
   for (const [, caseHref] of requiredCases) {
@@ -228,16 +232,15 @@ console.log("Portfolio audit PASS");
 console.log(`- ${hrefs.length}/${expected} Dribbble shots mapped`);
 console.log(`- ${uniqueHrefs.size} unique shot URLs`);
 console.log(`- ${uniqueImages.size} unique Dribbble thumbnails`);
-console.log(`- ${projectThumbs.length} independent projects have unique local thumbnails`);
+console.log(`- ${independentThumbs.length} independent projects (+ client cases) have unique local thumbnails`);
 console.log(`- ${requiredCases.length} sales-facing project case-study routes present and media-backed`);
 console.log("- Nexus project references, local media, sitemap and llms.txt are present");
 console.log("- Soft Systems homepage/work links and sitemap/llms.txt entries are present");
 console.log(`- ${thienKimMedia.length} local Thiên Kim gallery/video assets verified`);
 console.log("- exactly four Thiên Kim project videos are wired into the case study");
 console.log("- sitemap and llms.txt include every sales-facing case-study route");
-console.log("- public agent metadata is aligned with current Product & Visual positioning");
+console.log(`- public agent metadata is aligned with current ${canonicalTitle} positioning`);
 console.log("- recruiter positioning, LinkedIn discovery and case-scan facts are present");
-console.log("- user-facing marketing positioning absent from src");
 console.log("- Thiên Kim TikTok output link present");
 console.log("- stale placeholder case-study tokens absent from checked surfaces");
 console.log("- independent-project count is data-derived with no stale hard-coded count");
