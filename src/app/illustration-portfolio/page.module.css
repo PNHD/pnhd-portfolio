@@ -259,6 +259,82 @@
   gap: 16px;
 }
 
+.risoSets {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.risoSet {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+}
+
+.risoSet summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 18px 22px;
+  border-radius: 28px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.risoSet summary::-webkit-details-marker {
+  display: none;
+}
+
+.risoSet summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.risoSet[open] summary::after {
+  content: "\2212";
+}
+
+.risoSet summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.risoSetTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.risoSetNote {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.risoSetCount {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.risoSetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.risoSetGrid .sampleCard {
+  border-radius: 16px;
+}
+
 .sampleCard {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -345,7 +421,8 @@
   }
 
   .stats,
-  .risoGrid {
+  .risoGrid,
+  .risoSetGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

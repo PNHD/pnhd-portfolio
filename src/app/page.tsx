@@ -40,10 +40,10 @@ const collections = [
   {
     href: "/illustration-portfolio#riso-everyday",
     src: "/illustration-portfolio/riso/deep-focus.svg",
-    title: "Riso Everyday — Animated Illustration Set",
-    short: "Riso Everyday",
+    title: "Riso Series — Animated Illustration Sets",
+    short: "Riso Series",
     category: "Illustration / Motion",
-    blurb: "12 riso-print vector scenes of everyday life, each looping a small animated moment.",
+    blurb: "92 riso-print vector scenes across five sets, each looping a small animated moment.",
     tags: ["Illustration", "Motion", "SVG"],
   },
   {
