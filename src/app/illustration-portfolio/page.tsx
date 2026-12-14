@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness and Love.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love and Travel.",
 };
 
 const groups = [
@@ -180,6 +180,33 @@ const risoSets = [
       ["Valentine gift", "gift"],
     ],
   },
+  {
+    id: "riso-travel",
+    title: "Riso Travel",
+    note: "Trips, journeys and holiday moments, from packing to the sunset pier.",
+    scenes: [
+      ["Packing", "packing"],
+      ["Airport", "airport"],
+      ["Window view", "window-view"],
+      ["Passport", "passport"],
+      ["Route map", "map"],
+      ["Sightseeing photo", "photo"],
+      ["Island holiday", "island"],
+      ["Hiking", "hiking"],
+      ["Road trip", "road-trip"],
+      ["Train journey", "train"],
+      ["Hot air balloon", "balloon"],
+      ["City selfie", "city"],
+      ["Hotel check-in", "hotel"],
+      ["Camping", "camping"],
+      ["Sailing", "sailing"],
+      ["Souvenirs", "souvenir"],
+      ["Street food", "street-food"],
+      ["Postcard", "postcard"],
+      ["Explore", "binoculars"],
+      ["Sunset pier", "sunset"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -275,7 +302,7 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 92-scene vector series: the 12-scene Everyday set plus four 20-scene
+            A self-directed 112-scene vector series: the 12-scene Everyday set plus five 20-scene
             square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
