@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel, Tech, Education and Pets.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel, Tech, Education, Pets and Sports.",
 };
 
 const groups = [
@@ -288,6 +288,33 @@ const risoSets = [
       ["Pet selfie", "pet-selfie"],
     ],
   },
+  {
+    id: "riso-sports",
+    title: "Riso Sports",
+    note: "Riso Sports: 20 animated scenes (soccer, tennis, yoga, surfing, podium and more)",
+    scenes: [
+      ["Soccer", "soccer"],
+      ["Basketball", "basketball"],
+      ["Tennis", "tennis"],
+      ["Running", "running"],
+      ["Cycling", "cycling"],
+      ["Swimming", "swimming"],
+      ["Yoga", "yoga"],
+      ["Gym workout", "gym"],
+      ["Boxing", "boxing"],
+      ["Golf", "golf"],
+      ["Skate park", "skateboarding"],
+      ["Surfing", "surfing"],
+      ["Skiing", "skiing"],
+      ["Baseball", "baseball"],
+      ["Volleyball", "volleyball"],
+      ["Winner podium", "podium"],
+      ["Hiking", "hiking"],
+      ["Archery", "archery"],
+      ["Kayaking", "kayaking"],
+      ["Sports fan", "sports-fan"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -383,7 +410,7 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 172-scene vector series: the 12-scene Everyday set plus eight 20-scene
+            A self-directed 192-scene vector series: the 12-scene Everyday set plus nine 20-scene
             square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
