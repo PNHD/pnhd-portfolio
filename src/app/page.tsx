@@ -43,7 +43,7 @@ const collections = [
     title: "Riso Series — Animated Illustration Sets",
     short: "Riso Series",
     category: "Illustration / Motion",
-    blurb: "132 riso-print vector scenes across seven sets, each looping a small animated moment.",
+    blurb: "152 riso-print vector scenes across eight sets, each looping a small animated moment.",
     tags: ["Illustration", "Motion", "SVG"],
   },
   {

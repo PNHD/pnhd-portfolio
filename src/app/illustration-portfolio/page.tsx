@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel and Tech.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel, Tech and Education.",
 };
 
 const groups = [
@@ -234,6 +234,33 @@ const risoSets = [
       ["Music streaming", "music-stream"],
     ],
   },
+  {
+    id: "riso-education",
+    title: "Riso Education",
+    note: "School, study and learning, from the first walk to school to caps in the air.",
+    scenes: [
+      ["Back to school", "back-to-school"],
+      ["Library", "library"],
+      ["Online class", "online-class"],
+      ["Exam", "exam"],
+      ["Graduation", "graduation"],
+      ["Science lab", "science-lab"],
+      ["Blackboard lesson", "blackboard"],
+      ["Art class", "art-class"],
+      ["Music lesson", "music-lesson"],
+      ["Geography", "globe"],
+      ["Astronomy", "telescope"],
+      ["Homework", "homework"],
+      ["Raise your hand", "raise-hand"],
+      ["ABC blocks", "abc-blocks"],
+      ["School bus", "school-bus"],
+      ["Microscope", "microscope"],
+      ["Language learning", "language"],
+      ["Top grade", "a-plus"],
+      ["Note taking", "note-taking"],
+      ["Group study", "group-study"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -329,7 +356,7 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 132-scene vector series: the 12-scene Everyday set plus six 20-scene
+            A self-directed 152-scene vector series: the 12-scene Everyday set plus seven 20-scene
             square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
