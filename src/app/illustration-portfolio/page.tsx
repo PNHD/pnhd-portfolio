@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel, Tech and Education.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel, Tech, Education and Pets.",
 };
 
 const groups = [
@@ -261,6 +261,33 @@ const risoSets = [
       ["Group study", "group-study"],
     ],
   },
+  {
+    id: "riso-pets",
+    title: "Riso Pets",
+    note: "Life with dogs, cats and small pets, from a dog walk to a hamster on its wheel.",
+    scenes: [
+      ["Dog walk", "dog-walk"],
+      ["Playing fetch", "fetch"],
+      ["Cat nap", "cat-nap"],
+      ["Feeding time", "feeding"],
+      ["Goldfish bowl", "fishbowl"],
+      ["Pet parrot", "parrot"],
+      ["Bath time", "bath-time"],
+      ["Vet visit", "vet"],
+      ["Grooming", "grooming"],
+      ["Bunny garden", "bunny"],
+      ["Hamster wheel", "hamster"],
+      ["Cat and yarn", "cat-yarn"],
+      ["Pet adoption", "adoption"],
+      ["Dog house", "doghouse"],
+      ["Cuddle time", "cuddle"],
+      ["Pet turtle", "turtle"],
+      ["Dog training", "training"],
+      ["Aquarium", "aquarium"],
+      ["Birdcage", "birdcage"],
+      ["Pet selfie", "pet-selfie"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -356,7 +383,7 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 152-scene vector series: the 12-scene Everyday set plus seven 20-scene
+            A self-directed 172-scene vector series: the 12-scene Everyday set plus eight 20-scene
             square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
