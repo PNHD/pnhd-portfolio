@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love and Travel.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness, Love, Travel and Tech.",
 };
 
 const groups = [
@@ -207,6 +207,33 @@ const risoSets = [
       ["Sunset pier", "sunset"],
     ],
   },
+  {
+    id: "riso-tech",
+    title: "Riso Tech",
+    note: "Technology, AI and digital life, from a robot high five to a satellite in orbit.",
+    scenes: [
+      ["AI chat", "ai-chat"],
+      ["Robot friend", "robot-helper"],
+      ["Virtual reality", "vr-headset"],
+      ["Smart home", "smart-home"],
+      ["Drone flight", "drone"],
+      ["3D printing", "3d-printing"],
+      ["Cloud upload", "cloud-upload"],
+      ["Smartwatch", "smartwatch"],
+      ["Gaming", "gaming"],
+      ["Podcast", "podcast"],
+      ["Charging", "charging"],
+      ["Cyber security", "cyber-security"],
+      ["Voice assistant", "voice-assistant"],
+      ["Electric car", "electric-car"],
+      ["Microchip", "microchip"],
+      ["Solar power", "solar-power"],
+      ["AI art", "ai-art"],
+      ["Satellite", "satellite"],
+      ["Tap to pay", "tap-to-pay"],
+      ["Music streaming", "music-stream"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -302,7 +329,7 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 112-scene vector series: the 12-scene Everyday set plus five 20-scene
+            A self-directed 132-scene vector series: the 12-scene Everyday set plus six 20-scene
             square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
