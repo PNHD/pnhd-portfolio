@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Illustration Portfolio",
   alternates: { canonical: "/illustration-portfolio" },
   description:
-    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and the Riso Everyday animated scene set.",
+    "Selected vector illustration work by Dang Pham, including the Soft Systems SaaS onboarding and product-state illustration collection and animated riso-print scene sets: Everyday, Work, Seasons, Wellness and Love.",
 };
 
 const groups = [
@@ -69,6 +69,117 @@ const risoScenes = [
   ["Home cooking", "cooking"],
   ["Big idea", "brainstorm"],
   ["Dog walk", "dog-walk"],
+] as const;
+
+const risoSets = [
+  {
+    id: "riso-work",
+    title: "Riso Work",
+    note: "Meetings, launches, deep focus and small wins at work.",
+    scenes: [
+      ["Team meeting", "meeting"],
+      ["Growth analytics", "analytics"],
+      ["Coding", "coding"],
+      ["Launch day", "launch"],
+      ["Inbox zero", "inbox"],
+      ["Deal done", "deal"],
+      ["On time", "time"],
+      ["Goal reached", "target"],
+      ["Presentation", "presentation"],
+      ["Sticky notes", "sticky-notes"],
+      ["Coffee break", "coffee-break"],
+      ["Big idea", "big-idea"],
+      ["Teamwork", "teamwork"],
+      ["Schedule", "schedule"],
+      ["Send it", "send-off"],
+      ["Achievement", "trophy"],
+      ["Focus mode", "focus"],
+      ["Working late", "late-night"],
+      ["Work from home", "remote"],
+      ["Report", "report"],
+    ],
+  },
+  {
+    id: "riso-seasons",
+    title: "Riso Seasons",
+    note: "Holidays and weather moments across the year.",
+    scenes: [
+      ["Christmas tree", "christmas"],
+      ["Trick or treat", "halloween"],
+      ["Lunar New Year", "tet"],
+      ["Valentine", "valentine"],
+      ["Beach day", "beach"],
+      ["Autumn leaves", "autumn"],
+      ["Snow day", "winter"],
+      ["Birthday", "birthday"],
+      ["New Year", "new-year"],
+      ["Easter eggs", "easter"],
+      ["Spring garden", "spring"],
+      ["Rainy day", "rainy-day"],
+      ["Ice cream", "ice-cream"],
+      ["Kite day", "kite"],
+      ["Lantern festival", "lantern"],
+      ["Pumpkin season", "pumpkins"],
+      ["Snowman", "snowman"],
+      ["Gift wrapping", "gift-wrap"],
+      ["Hot cocoa", "cocoa"],
+      ["Sledding", "sled"],
+    ],
+  },
+  {
+    id: "riso-wellness",
+    title: "Riso Wellness",
+    note: "Movement, rest and self-care routines.",
+    scenes: [
+      ["Morning run", "running"],
+      ["Meditation", "meditation"],
+      ["Good sleep", "sleep"],
+      ["Stay hydrated", "hydration"],
+      ["Eat well", "food"],
+      ["Check-up", "doctor"],
+      ["Strength", "workout"],
+      ["Jump rope", "jump-rope"],
+      ["Yoga", "yoga"],
+      ["Bike ride", "bike"],
+      ["Swimming", "swim"],
+      ["Stretching", "stretch"],
+      ["Dog walk", "dog-walk"],
+      ["Journaling", "journal"],
+      ["Reading", "reading"],
+      ["Brushing teeth", "teeth"],
+      ["Bubble bath", "bath"],
+      ["Tea time", "tea"],
+      ["Dance", "dance"],
+      ["Talk it out", "talk"],
+    ],
+  },
+  {
+    id: "riso-love",
+    title: "Riso Love",
+    note: "Small gestures of affection, from love letters to coffee dates.",
+    scenes: [
+      ["Love letter", "love-letter"],
+      ["Holding hands", "holding-hands"],
+      ["Flower bouquet", "bouquet"],
+      ["Heart chocolates", "chocolates"],
+      ["Love message", "phone-love"],
+      ["Cupid arrow", "cupid"],
+      ["Lovebirds", "lovebirds"],
+      ["Heart balloons", "balloons"],
+      ["Coffee date", "coffee-date"],
+      ["Proposal", "proposal"],
+      ["Love mail", "love-mail"],
+      ["Self love", "hug-heart"],
+      ["Love song", "love-song"],
+      ["Heart cookies", "heart-cookies"],
+      ["Teddy bear", "teddy"],
+      ["Love locks", "love-lock"],
+      ["Heart kite", "heart-kite"],
+      ["Couple selfie", "couple-selfie"],
+      ["Video call love", "video-call"],
+      ["Valentine gift", "gift"],
+    ],
+  },
 ] as const;
 
 const craftNotes = [
@@ -164,7 +275,8 @@ export default function IllustrationPortfolioPage() {
             <h2>Animated riso-print scenes of everyday life</h2>
           </div>
           <p>
-            A self-directed 12-scene vector set. Three spot inks overprint like a risograph, with
+            A self-directed 92-scene vector series: the 12-scene Everyday set plus four 20-scene
+            square sets. Three spot inks overprint like a risograph, with
             grain, halftone and slight misregistration. Each scene loops a small acted moment in
             CSS and holds still when reduced motion is on.
           </p>
@@ -183,6 +295,33 @@ export default function IllustrationPortfolioPage() {
               </div>
               <div className={styles.sampleTitle}>{title}</div>
             </div>
+          ))}
+        </div>
+
+        <div className={styles.risoSets}>
+          {risoSets.map((set, i) => (
+            <details className={styles.risoSet} id={set.id} key={set.id} open={i === 0}>
+              <summary>
+                <span className={styles.risoSetTitle}>{set.title}</span>
+                <span className={styles.risoSetNote}>{set.note}</span>
+                <span className={styles.risoSetCount}>{set.scenes.length} scenes</span>
+              </summary>
+              <div className={styles.risoSetGrid}>
+                {set.scenes.map(([title, file]) => (
+                  <div className={styles.sampleCard} key={file}>
+                    <div className={styles.sampleArt}>
+                      <Image
+                        src={`/illustration-portfolio/${set.id}/${file}.svg`}
+                        alt={`${title}, animated riso-style vector illustration from ${set.title}`}
+                        width={800}
+                        height={800}
+                      />
+                    </div>
+                    <div className={styles.sampleTitle}>{title}</div>
+                  </div>
+                ))}
+              </div>
+            </details>
           ))}
         </div>
       </section>
